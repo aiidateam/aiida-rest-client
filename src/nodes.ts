@@ -10,7 +10,7 @@ import type {
   NodeExtrasResource,
   NodeIdentifier,
   NodeLinkResource,
-  NodeListOptions,
+  CollectionQueryOptions,
   NodeRelatedResource,
   NodeRepoMetadataResource,
   NodeResource,
@@ -96,7 +96,7 @@ export class NodesClientImpl implements NodesClient {
   }
 
   list(
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiCollectionDocument<NodeResource>> {
     return this.http.requestJson(
@@ -144,7 +144,7 @@ export class NodesClientImpl implements NodesClient {
 
   groups(
     identifier: NodeIdentifier,
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiCollectionDocument<NodeRelatedResource>> {
     return this.http.requestJson(
@@ -181,7 +181,7 @@ export class NodesClientImpl implements NodesClient {
   links(
     identifier: NodeIdentifier,
     direction: "incoming" | "outgoing",
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiCollectionDocument<NodeLinkResource>> {
     const params = new URLSearchParams(collectionQuery(options));

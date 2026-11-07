@@ -4,7 +4,7 @@ import type {
   JsonApiResourceDocument,
 } from "./jsonapi";
 import type { RequestOptions } from "./config";
-import type { NodeListOptions } from "./nodes";
+import type { CollectionQueryOptions } from "./nodes";
 import type { EntitySchemaOptions } from "./entities";
 
 export type UserResource = JsonApiResource;
@@ -18,7 +18,7 @@ export interface UsersClient {
   ): Promise<Record<string, unknown>>;
   projections(requestOptions?: RequestOptions): Promise<string[]>;
   list(
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<UserCollectionDocument>;
   get(

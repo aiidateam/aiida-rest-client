@@ -4,7 +4,7 @@ import type {
   JsonApiResourceDocument,
 } from "./jsonapi";
 import type { RequestOptions } from "./config";
-import type { NodeIdentifier, NodeListOptions } from "./nodes";
+import type { CollectionQueryOptions, NodeIdentifier } from "./nodes";
 import type { EntitySchemaOptions } from "./entities";
 
 export type ComputerResource = JsonApiResource;
@@ -20,7 +20,7 @@ export interface ComputersClient {
   ): Promise<Record<string, unknown>>;
   projections(requestOptions?: RequestOptions): Promise<string[]>;
   list(
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<ComputerCollectionDocument>;
   get(

@@ -51,14 +51,37 @@ export type NodeLinkResource = JsonApiResource<NodeLinkAttributes> & {
   };
 };
 
-export interface NodeListOptions {
-  filters?: Record<string, JsonValue>;
-  orderBy?: string | string[] | Record<string, JsonValue>;
-  page?: number;
-  pageSize?: number;
-  offset?: number;
+type BaseFilterOperator =
+  | "=="
+  | "!=="
+  | "in"
+  | "<"
+  | "<="
+  | ">"
+  | ">="
+  | "like"
+  | "ilike"
+  | "contains"
+  | "of_length"
+  | "shorter"
+  | "longer"
+  | "has_key";
+
+export type FilterOperator = BaseFilterOperator | `!${BaseFilterOperator}`;
+
+export type FilterExpression = Partial<Record<FilterOperator, JsonValue>>;
+
+export interface CollectionQueryOptions {
+  filters?: Record<string, FilterExpression | JsonValue>;
+  sort?: string | string[];
+  page?: {
+    limit?: number;
+    offset?: number;
+  };
   include?: string[];
 }
+
+export type NodeListOptions = CollectionQueryOptions;
 
 export interface NodeSchemaOptions {
   nodeType?: string;

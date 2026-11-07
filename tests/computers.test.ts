@@ -31,7 +31,7 @@ describe("AiidaRestClient computers", () => {
     await client.computers.schema();
     await client.computers.schema({ which: "write" });
     await client.computers.projections();
-    await client.computers.list({ pageSize: 2 });
+    await client.computers.list({ page: { limit: 2 } });
     await client.computers.get("computer-uuid", ["user"]);
     await client.computers.metadata("computer-uuid", ["parent"]);
 
@@ -39,7 +39,7 @@ describe("AiidaRestClient computers", () => {
       "/v0/computers/schema",
       "/v0/computers/schema?which=write",
       "/v0/computers/projections",
-      "/v0/computers?page_size=2",
+      "/v0/computers?page%5Blimit%5D=2",
       "/v0/computers/computer-uuid?include=user",
       "/v0/computers/computer-uuid/metadata?include=parent",
     ]);

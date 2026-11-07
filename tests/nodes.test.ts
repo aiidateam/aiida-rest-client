@@ -22,11 +22,38 @@ describe("AiidaRestClient nodes", () => {
 
     await client.nodes.list({
       filters: { node_type: { "==": "data.core.structure.StructureData." } },
-      pageSize: 25,
+      sort: "-ctime",
+      page: { limit: 25, offset: 50 },
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filters=%7B%22node_type%22%3A%7B%22%3D%3D%22%3A%22data.core.structure.StructureData.%22%7D%7D&page_size=25",
+      "https://api.example.org/v0/nodes?filter%5Bnode_type%5D%5B%3D%3D%5D=%22data.core.structure.StructureData.%22&sort=-ctime&page%5Blimit%5D=25&page%5Boffset%5D=50",
+      expect.objectContaining({ method: "GET" }),
+    );
+  });
+
+  test("serializes repeated filters as JSON:API filter parameters", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ data: [] }), {
+        status: 200,
+        headers: { "content-type": "application/vnd.api+json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      baseUrl: "https://api.example.org",
+    });
+
+    await client.nodes.list({
+      filters: {
+        label: { like: "Si%" },
+        "attributes.value": { ">=": 2, "<": 10 },
+        uuid: { in: ["one", "two"] },
+      },
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/nodes?filter%5Blabel%5D%5Blike%5D=%22Si%25%22&filter%5Battributes.value%5D%5B%3E%3D%5D=2&filter%5Battributes.value%5D%5B%3C%5D=10&filter%5Buuid%5D%5Bin%5D=%5B%22one%22%2C%22two%22%5D",
       expect.objectContaining({ method: "GET" }),
     );
   });

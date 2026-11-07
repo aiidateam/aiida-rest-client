@@ -70,7 +70,7 @@ const nodes = await client.nodes.list(
 - `client.nodes.statistics(user)`
 - `client.nodes.downloadFormats()`
 - `client.nodes.types()`
-- `client.nodes.list({ filters, orderBy, page, pageSize, offset, include })`
+- `client.nodes.list({ filters, sort, page: { limit, offset }, include })`
 - `client.nodes.get(identifier, include)`
 - `client.nodes.user(identifier)`
 - `client.nodes.computer(identifier)`

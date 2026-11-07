@@ -5,7 +5,11 @@ import type {
 } from "./jsonapi";
 import type { RequestOptions } from "./config";
 import type { EntitySchemaOptions } from "./entities";
-import type { NodeIdentifier, NodeListOptions, NodeResource } from "./nodes";
+import type {
+  CollectionQueryOptions,
+  NodeIdentifier,
+  NodeResource,
+} from "./nodes";
 import type { UserResource } from "./users";
 
 export type GroupResource = JsonApiResource;
@@ -19,7 +23,7 @@ export interface GroupsClient {
   ): Promise<Record<string, unknown>>;
   projections(requestOptions?: RequestOptions): Promise<string[]>;
   list(
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<GroupCollectionDocument>;
   get(
@@ -33,7 +37,7 @@ export interface GroupsClient {
   ): Promise<JsonApiResourceDocument<UserResource>>;
   nodes(
     identifier: NodeIdentifier,
-    options?: NodeListOptions,
+    options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiCollectionDocument<NodeResource>>;
   extras(

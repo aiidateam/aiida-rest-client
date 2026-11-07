@@ -1,22 +1,42 @@
-import type { NodeIdentifier, NodeListOptions } from "./types/nodes";
+import type { CollectionQueryOptions, NodeIdentifier } from "./types/nodes";
 import type { EntitySchemaOptions } from "./types/entities";
 
-export function collectionQuery(options: NodeListOptions = {}): string {
+function filterValue(value: unknown): string {
+  return JSON.stringify(value) ?? "null";
+}
+
+export function collectionQuery(options: CollectionQueryOptions = {}): string {
   const params = new URLSearchParams();
-  if (options.filters) params.set("filters", JSON.stringify(options.filters));
-  if (options.orderBy) params.set("order_by", JSON.stringify(options.orderBy));
-  if (options.page !== undefined) params.set("page", String(options.page));
-  if (options.pageSize !== undefined)
-    params.set("page_size", String(options.pageSize));
-  if (options.offset !== undefined)
-    params.set("offset", String(options.offset));
+  for (const [field, filter] of Object.entries(options.filters ?? {})) {
+    if (
+      filter !== null &&
+      typeof filter === "object" &&
+      !Array.isArray(filter)
+    ) {
+      for (const [operator, value] of Object.entries(filter)) {
+        params.append(`filter[${field}][${operator}]`, filterValue(value));
+      }
+    } else {
+      params.append(`filter[${field}]`, filterValue(filter));
+    }
+  }
+  if (options.sort) {
+    params.set(
+      "sort",
+      Array.isArray(options.sort) ? options.sort.join(",") : options.sort,
+    );
+  }
+  if (options.page?.limit !== undefined)
+    params.set("page[limit]", String(options.page.limit));
+  if (options.page?.offset !== undefined)
+    params.set("page[offset]", String(options.page.offset));
   if (options.include?.length) params.set("include", options.include.join(","));
   return params.toString();
 }
 
 export function collectionPath(
   path: string,
-  options?: NodeListOptions,
+  options?: CollectionQueryOptions,
 ): string {
   const query = collectionQuery(options);
   return query ? `${path}?${query}` : path;

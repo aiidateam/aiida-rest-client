@@ -30,19 +30,19 @@ describe("AiidaRestClient groups", () => {
 
     await client.groups.schema();
     await client.groups.projections();
-    await client.groups.list({ pageSize: 5 });
+    await client.groups.list({ page: { limit: 5 } });
     await client.groups.get("group-uuid", ["user"]);
     await client.groups.user("group-uuid");
-    await client.groups.nodes("group-uuid", { pageSize: 7 });
+    await client.groups.nodes("group-uuid", { page: { limit: 7 } });
     await client.groups.extras("group-uuid", ["parent"]);
 
     expect(requestUrls).toEqual([
       "/v0/groups/schema",
       "/v0/groups/projections",
-      "/v0/groups?page_size=5",
+      "/v0/groups?page%5Blimit%5D=5",
       "/v0/groups/group-uuid?include=user",
       "/v0/groups/group-uuid/user",
-      "/v0/groups/group-uuid/nodes?page_size=7",
+      "/v0/groups/group-uuid/nodes?page%5Blimit%5D=7",
       "/v0/groups/group-uuid/extras?include=parent",
     ]);
   });
