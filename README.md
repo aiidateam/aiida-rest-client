@@ -46,7 +46,7 @@ Endpoints that already take arguments keep those arguments first. For example:
 
 ```ts
 const nodes = await client.nodes.list(
-  { filters: { node_type: { "==": "data.core.structure.StructureData." } } },
+  { filters: { node_type: { eq: "data.core.structure.StructureData." } } },
   { timeout: 10_000 },
 );
 ```

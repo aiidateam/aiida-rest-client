@@ -52,13 +52,12 @@ export type NodeLinkResource = JsonApiResource<NodeLinkAttributes> & {
 };
 
 type BaseFilterOperator =
-  | "=="
-  | "!=="
+  | "eq"
   | "in"
-  | "<"
-  | "<="
-  | ">"
-  | ">="
+  | "lt"
+  | "le"
+  | "gt"
+  | "ge"
   | "like"
   | "ilike"
   | "contains"
@@ -67,7 +66,7 @@ type BaseFilterOperator =
   | "longer"
   | "has_key";
 
-export type FilterOperator = BaseFilterOperator | `!${BaseFilterOperator}`;
+export type FilterOperator = BaseFilterOperator | `~${BaseFilterOperator}`;
 
 export type FilterExpression = Partial<Record<FilterOperator, JsonValue>>;
 

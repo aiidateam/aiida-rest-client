@@ -21,13 +21,13 @@ describe("AiidaRestClient nodes", () => {
     });
 
     await client.nodes.list({
-      filters: { node_type: { "==": "data.core.structure.StructureData." } },
+      filters: { node_type: { eq: "data.core.structure.StructureData." } },
       sort: "-ctime",
       page: { limit: 25, offset: 50 },
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filter%5Bnode_type%5D%5B%3D%3D%5D=%22data.core.structure.StructureData.%22&sort=-ctime&page%5Blimit%5D=25&page%5Boffset%5D=50",
+      "https://api.example.org/v0/nodes?filter%5Bnode_type%5D%5Beq%5D=%22data.core.structure.StructureData.%22&sort=-ctime&page%5Blimit%5D=25&page%5Boffset%5D=50",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -47,13 +47,37 @@ describe("AiidaRestClient nodes", () => {
     await client.nodes.list({
       filters: {
         label: { like: "Si%" },
-        "attributes.value": { ">=": 2, "<": 10 },
+        "attributes.value": { ge: 2, lt: 10 },
         uuid: { in: ["one", "two"] },
       },
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filter%5Blabel%5D%5Blike%5D=%22Si%25%22&filter%5Battributes.value%5D%5B%3E%3D%5D=2&filter%5Battributes.value%5D%5B%3C%5D=10&filter%5Buuid%5D%5Bin%5D=%5B%22one%22%2C%22two%22%5D",
+      "https://api.example.org/v0/nodes?filter%5Blabel%5D%5Blike%5D=%22Si%25%22&filter%5Battributes.value%5D%5Bge%5D=2&filter%5Battributes.value%5D%5Blt%5D=10&filter%5Buuid%5D%5Bin%5D=%5B%22one%22%2C%22two%22%5D",
+      expect.objectContaining({ method: "GET" }),
+    );
+  });
+
+  test("serializes negated filters with the tilde operator prefix", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ data: [] }), {
+        status: 200,
+        headers: { "content-type": "application/vnd.api+json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      baseUrl: "https://api.example.org",
+    });
+
+    await client.nodes.list({
+      filters: {
+        "attributes.input_plugin": { "~eq": "quantumespresso.pw" },
+      },
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/nodes?filter%5Battributes.input_plugin%5D%5B%7Eeq%5D=%22quantumespresso.pw%22",
       expect.objectContaining({ method: "GET" }),
     );
   });
