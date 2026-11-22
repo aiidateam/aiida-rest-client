@@ -8,5 +8,6 @@ export type * from "./http";
 export type * from "./jsonapi";
 export type * from "./nodes";
 export type * from "./processes";
+export type * from "./querybuilder";
 export type * from "./server";
 export type * from "./users";

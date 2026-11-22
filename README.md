@@ -87,6 +87,12 @@ Repository-content and node-download methods return a browser `Blob`; the
 remaining methods follow the response shapes of the AiiDA REST API nodes
 read router.
 
+### QueryBuilder
+
+- `client.queryBuilder.execute(query, { full })`
+
+`query` uses the JSON representation accepted by `POST /querybuilder`.
+
 ### Computers
 
 - `client.computers.schema({ which })`
