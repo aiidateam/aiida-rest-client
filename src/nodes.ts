@@ -10,6 +10,7 @@ import type {
   NodeExtrasResource,
   NodeIdentifier,
   NodeLinkResource,
+  NodeUpdateRequest,
   CollectionQueryOptions,
   NodeRelatedResource,
   NodeRepoMetadataResource,
@@ -243,6 +244,22 @@ export class NodesClientImpl implements NodesClient {
       "/nodes",
       {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  update(
+    identifier: NodeIdentifier,
+    request: NodeUpdateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<NodeResource>> {
+    return this.http.requestJson(
+      resourcePath("nodes", identifier),
+      {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(request),
       },

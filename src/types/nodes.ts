@@ -130,6 +130,12 @@ export interface NodeCreateRequest {
   attributes: Record<string, JsonValue>;
 }
 
+export interface NodeUpdateRequest {
+  label?: string;
+  description?: string;
+  extras?: Record<string, JsonValue>;
+}
+
 export interface NodesClient {
   schema(
     options?: NodeSchemaOptions,
@@ -203,6 +209,11 @@ export interface NodesClient {
   ): Promise<Blob>;
   create(
     request: NodeCreateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<NodeResource>>;
+  update(
+    identifier: NodeIdentifier,
+    request: NodeUpdateRequest,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiResourceDocument<NodeResource>>;
 }

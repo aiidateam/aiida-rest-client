@@ -351,4 +351,51 @@ describe("AiidaRestClient nodes", () => {
       }),
     );
   });
+
+  test("updates mutable node fields with PATCH", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            id: "structure-uuid",
+            type: "nodes",
+            attributes: {
+              label: "Updated structure",
+              description: "Updated description",
+            },
+          },
+        }),
+        {
+          status: 200,
+          headers: { "content-type": "application/vnd.api+json" },
+        },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      baseUrl: "https://api.example.org",
+    });
+    const request = {
+      label: "Updated structure",
+      description: "Updated description",
+    };
+
+    await expect(
+      client.nodes.update("structure-uuid", request),
+    ).resolves.toMatchObject({
+      data: { id: "structure-uuid" },
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/nodes/structure-uuid",
+      expect.objectContaining({
+        method: "PATCH",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(request),
+      }),
+    );
+  });
 });
