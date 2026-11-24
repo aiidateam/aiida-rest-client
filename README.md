@@ -82,6 +82,9 @@ const nodes = await client.nodes.list(
 - `client.nodes.repoContents(identifier, filename)`
 - `client.nodes.download(identifier, format, options)`
 - `client.nodes.create(request)`
+- `client.nodes.update(identifier, request)`
+
+Node identifiers are UUIDs.
 
 Repository-content and node-download methods return a browser `Blob`; the
 remaining methods follow the response shapes of the AiiDA REST API nodes
@@ -101,6 +104,8 @@ read router.
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
 
+Computer identifiers are UUIDs.
+
 ### Users
 
 - `client.users.schema({ which })`
@@ -119,6 +124,8 @@ User identifiers are integer user IDs.
 - `client.groups.user(identifier)`
 - `client.groups.nodes(identifier, options, requestOptions)`
 - `client.groups.extras(identifier, include, requestOptions)`
+
+Group identifiers are UUIDs.
 
 ### Server
 
