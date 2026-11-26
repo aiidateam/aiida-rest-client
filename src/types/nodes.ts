@@ -211,6 +211,11 @@ export interface NodesClient {
     request: NodeCreateRequest,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiResourceDocument<NodeResource>>;
+  fileUpload(
+    request: NodeCreateRequest,
+    files: File[],
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<NodeResource>>;
   update(
     identifier: NodeIdentifier,
     request: NodeUpdateRequest,

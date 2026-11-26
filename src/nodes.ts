@@ -251,6 +251,27 @@ export class NodesClientImpl implements NodesClient {
     );
   }
 
+  /** Create a node from multipart file content and a JSON `params` payload. */
+  fileUpload(
+    request: NodeCreateRequest,
+    files: File[],
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<NodeResource>> {
+    const formData = new FormData();
+    formData.append("params", JSON.stringify(request));
+    for (const file of files) {
+      formData.append("files", file, file.name);
+    }
+    return this.http.requestJson(
+      "/nodes/file-upload",
+      {
+        method: "POST",
+        body: formData,
+      },
+      requestOptions,
+    );
+  }
+
   update(
     identifier: NodeIdentifier,
     request: NodeUpdateRequest,

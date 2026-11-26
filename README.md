@@ -82,6 +82,7 @@ const nodes = await client.nodes.list(
 - `client.nodes.repoContents(identifier, filename)`
 - `client.nodes.download(identifier, format, options)`
 - `client.nodes.create(request)`
+- `client.nodes.fileUpload(request, files)`
 - `client.nodes.update(identifier, request)`
 
 Node identifiers are UUIDs.
@@ -89,6 +90,12 @@ Node identifiers are UUIDs.
 Repository-content and node-download methods return a browser `Blob`; the
 remaining methods follow the response shapes of the AiiDA REST API nodes
 read router.
+
+`fileUpload()` creates a node through `POST /nodes/file-upload`. It sends the
+node creation request as the multipart `params` field and appends each browser
+`File` to the repeated `files` fields. The browser sets the multipart
+`Content-Type` boundary; do not set that header manually. `RequestOptions` can
+be supplied as the third argument.
 
 ### QueryBuilder
 

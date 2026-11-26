@@ -352,6 +352,53 @@ describe("AiidaRestClient nodes", () => {
     );
   });
 
+  test("uploads files through the multipart file-upload endpoint", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            id: "created-upf-uuid",
+            type: "nodes",
+            attributes: { label: "Fe UPF" },
+          },
+        }),
+        {
+          status: 200,
+          headers: { "content-type": "application/vnd.api+json" },
+        },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      baseUrl: "https://api.example.org",
+    });
+    const request = {
+      node_type: "data.pseudo.upf.UpfData.",
+      label: "Fe UPF",
+      attributes: {},
+    };
+    const file = new File(["pseudo data"], "Fe.upf", {
+      type: "application/octet-stream",
+    });
+
+    await expect(client.nodes.fileUpload(request, [file])).resolves.toMatchObject(
+      {
+        data: { id: "created-upf-uuid" },
+      },
+    );
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/nodes/file-upload",
+      expect.objectContaining({ method: "POST" }),
+    );
+    expect(init?.headers).toEqual({ Accept: "application/json" });
+    expect(init?.body).toBeInstanceOf(FormData);
+    const body = init?.body as FormData;
+    expect(body.get("params")).toBe(JSON.stringify(request));
+    expect(body.getAll("files")).toEqual([file]);
+  });
+
   test("updates mutable node fields with PATCH", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
