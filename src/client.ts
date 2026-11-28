@@ -3,6 +3,7 @@ import { DaemonClientImpl } from "./daemon";
 import { GroupsClientImpl } from "./groups";
 import { HttpClient } from "./http";
 import { NodesClientImpl } from "./nodes";
+import { PluginsClientImpl } from "./plugins";
 import { ProcessesClientImpl } from "./processes";
 import { QueryBuilderClientImpl } from "./querybuilder";
 import { ServerClientImpl } from "./server";
@@ -14,6 +15,7 @@ import type {
   GroupsClient,
   NodesClient,
   ProcessesClient,
+  PluginsClient,
   QueryBuilderClient,
   ServerClient,
   UsersClient,
@@ -25,6 +27,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
   readonly groups: GroupsClient;
   readonly nodes: NodesClient;
   readonly processes: ProcessesClient;
+  readonly plugins: PluginsClient;
   readonly queryBuilder: QueryBuilderClient;
   readonly server: ServerClient;
   readonly users: UsersClient;
@@ -41,6 +44,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
     this.daemon = new DaemonClientImpl(http);
     this.groups = new GroupsClientImpl(http);
     this.nodes = new NodesClientImpl(http);
+    this.plugins = new PluginsClientImpl(http);
     this.processes = new ProcessesClientImpl(http);
     this.queryBuilder = new QueryBuilderClientImpl(http);
     this.server = new ServerClientImpl(http);

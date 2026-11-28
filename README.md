@@ -150,3 +150,32 @@ Submission uses the REST API's `/submit` endpoint. Node references in `inputs`
 use AiiDA REST API keys ending in `.uuid`, for example
 `{ "structure.uuid": "<uuid>" }`. The client places label and description in
 the process metadata as well as serializing the endpoint's top-level label.
+
+### Router plugins
+
+- `client.plugins.get<TResponse>(pluginName, endpointPath, query, requestOptions)`
+- `client.plugins.post<TRequest, TResponse>(pluginName, endpointPath, request, requestOptions)`
+
+Plugin endpoints are mounted by `aiida-restapi` under
+`/v0/plugins/{entry-point-name}/`. `endpointPath` is relative to that namespace
+and contains path segments without a leading slash. The plugin response type is
+defined by the plugin package, so provide it as the generic response type:
+
+```ts
+interface ProtocolDefaults {
+  protocol: string;
+  pseudo_family: string;
+}
+
+const defaults = await client.plugins.get<ProtocolDefaults>(
+  "aiidalab_qe",
+  "defaults/protocol/balanced",
+);
+
+const structureDefaults = await client.plugins.post<
+  { structure_uuid: string },
+  { initial_magnetic_moments: Record<string, number> }
+>("aiidalab_qe", "defaults/structure", {
+  structure_uuid: "structure-uuid",
+});
+```
