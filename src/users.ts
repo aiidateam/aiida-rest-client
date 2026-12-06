@@ -36,6 +36,14 @@ export class UsersClientImpl implements UsersClient {
     );
   }
 
+  default(requestOptions?: RequestOptions): Promise<UserResourceDocument> {
+    return this.http.requestJson(
+      "/users/default",
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
   list(
     options?: NodeListOptions,
     requestOptions?: RequestOptions,

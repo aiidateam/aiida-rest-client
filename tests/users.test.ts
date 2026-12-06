@@ -30,12 +30,14 @@ describe("AiidaRestClient users", () => {
 
     await client.users.schema();
     await client.users.projections();
+    await client.users.default();
     await client.users.list({ page: { limit: 3 } });
     await client.users.get(4, ["groups"]);
 
     expect(requestUrls).toEqual([
       "/v0/users/schema",
       "/v0/users/projections",
+      "/v0/users/default",
       "/v0/users?page%5Blimit%5D=3",
       "/v0/users/4?include=groups",
     ]);

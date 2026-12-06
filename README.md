@@ -102,6 +102,8 @@ be supplied as the third argument.
 - `client.queryBuilder.execute(query, { full })`
 
 `query` uses the JSON representation accepted by `POST /querybuilder`.
+AuthInfo path items use `orm_base: "authinfo"` and can join a Code through
+its Computer to a User.
 
 ### Computers
 
@@ -117,10 +119,15 @@ Computer identifiers are UUIDs.
 
 - `client.users.schema({ which })`
 - `client.users.projections()`
+- `client.users.default()`
 - `client.users.list(options, requestOptions)`
 - `client.users.get(identifier, include, requestOptions)`
 
 User identifiers are integer user IDs.
+
+The default User resource includes `meta.available_computer_uuids`, listing
+Computers configured and enabled for the active profile user. Authentication
+parameters are not returned.
 
 ### Groups
 

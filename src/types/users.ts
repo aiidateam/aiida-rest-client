@@ -17,6 +17,7 @@ export interface UsersClient {
     requestOptions?: RequestOptions,
   ): Promise<Record<string, unknown>>;
   projections(requestOptions?: RequestOptions): Promise<string[]>;
+  default(requestOptions?: RequestOptions): Promise<UserResourceDocument>;
   list(
     options?: CollectionQueryOptions,
     requestOptions?: RequestOptions,
