@@ -153,10 +153,28 @@ Group identifiers are UUIDs.
 
 - `client.processes.submit({ entryPoint, inputs, label, description })`
 
-Submission uses the REST API's `/submit` endpoint. Node references in `inputs`
+Submission creates a process through `POST /processes`. Node references in `inputs`
 use AiiDA REST API keys ending in `.uuid`, for example
 `{ "structure.uuid": "<uuid>" }`. The client places label and description in
 the process metadata as well as serializing the endpoint's top-level label.
+
+Process monitoring and controls use process-scoped routes:
+
+- `client.processes.status(identifier)`
+- `client.processes.children(identifier, options)`
+- `client.processes.inputs(identifier, options)`
+- `client.processes.outputs(identifier, options)`
+- `client.processes.paused(identifier, options)`
+- `client.processes.report(identifier, options)`
+- `client.processes.calculationOutput(identifier, { path, offset, limit })`
+- `client.processes.play(identifier)`
+- `client.processes.pause(identifier)`
+- `client.processes.kill(identifier, force)`
+
+CalcJob output reads return the full available snapshot when `offset` and
+`limit` are omitted. For incremental reads, pass an offset and limit; the
+response includes the next byte offset, completion state, and whether the file
+was reset.
 
 ### Router plugins
 

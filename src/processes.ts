@@ -1,7 +1,25 @@
-import type { JsonApiResourceDocument, JsonHttpClient } from "./types";
-import type { NodeResource } from "./types/nodes";
-import type { ProcessSubmission, ProcessesClient } from "./types/processes";
+import type {
+  JsonApiCollectionDocument,
+  JsonApiResourceDocument,
+  JsonHttpClient,
+} from "./types";
+import type {
+  CollectionQueryOptions,
+  NodeIdentifier,
+  NodeLinkResource,
+  NodeResource,
+} from "./types/nodes";
 import type { RequestOptions } from "./types/config";
+import type {
+  CalcJobOutputOptions,
+  CalcJobOutputResource,
+  ProcessActionResource,
+  ProcessReportResource,
+  ProcessStatusResource,
+  ProcessSubmission,
+  ProcessesClient,
+} from "./types/processes";
+import { collectionPath, resourcePath } from "./query";
 
 export class ProcessesClientImpl implements ProcessesClient {
   constructor(private readonly http: JsonHttpClient) {}
@@ -37,14 +55,170 @@ export class ProcessesClientImpl implements ProcessesClient {
       ...(Object.keys(metadata).length ? { metadata } : {}),
     };
 
-    return this.http.requestJson("/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        label: submission.label ?? "",
-        entry_point: submission.entryPoint,
-        inputs,
-      }),
-    }, requestOptions);
+    return this.http.requestJson<JsonApiResourceDocument<NodeResource>>(
+      "/processes",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          label: submission.label ?? "",
+          entry_point: submission.entryPoint,
+          inputs,
+        }),
+      },
+      requestOptions,
+    );
+  }
+
+  status(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<ProcessStatusResource>> {
+    return this.http.requestJson(
+      `${resourcePath("processes", identifier)}/status`,
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  inputs(
+    identifier: NodeIdentifier,
+    options?: CollectionQueryOptions,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiCollectionDocument<NodeLinkResource>> {
+    return this.http.requestJson(
+      collectionPath(
+        `${resourcePath("processes", identifier)}/inputs`,
+        options,
+      ),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  outputs(
+    identifier: NodeIdentifier,
+    options?: CollectionQueryOptions,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiCollectionDocument<NodeLinkResource>> {
+    return this.http.requestJson(
+      collectionPath(
+        `${resourcePath("processes", identifier)}/outputs`,
+        options,
+      ),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  children(
+    identifier: NodeIdentifier,
+    options?: CollectionQueryOptions,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiCollectionDocument<NodeLinkResource>> {
+    return this.http.requestJson(
+      collectionPath(
+        `${resourcePath("processes", identifier)}/children`,
+        options,
+      ),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  paused(
+    identifier: NodeIdentifier,
+    options: { offset?: number; limit?: number } = {},
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiCollectionDocument<ProcessStatusResource>> {
+    return this.http.requestJson(
+      this.processCollectionUrl(identifier, "paused", options),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  report(
+    identifier: NodeIdentifier,
+    options: { offset?: number; limit?: number } = {},
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiCollectionDocument<ProcessReportResource>> {
+    return this.http.requestJson(
+      this.processCollectionUrl(identifier, "report", options),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  calculationOutput(
+    identifier: NodeIdentifier,
+    options: CalcJobOutputOptions = {},
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<CalcJobOutputResource>> {
+    const params = new URLSearchParams();
+    if (options.path) params.set("path", options.path);
+    if (options.offset !== undefined)
+      params.set("offset", String(options.offset));
+    if (options.limit !== undefined) params.set("limit", String(options.limit));
+    const query = params.toString();
+    const path = `/processes/calculations/${encodeURIComponent(String(identifier))}/output`;
+    return this.http.requestJson(
+      `${path}${query ? `?${query}` : ""}`,
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  play(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<ProcessActionResource>> {
+    return this.control(identifier, "play", requestOptions);
+  }
+
+  pause(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<ProcessActionResource>> {
+    return this.control(identifier, "pause", requestOptions);
+  }
+
+  kill(
+    identifier: NodeIdentifier,
+    force = false,
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<ProcessActionResource>> {
+    const query = force ? "?force=true" : "";
+    return this.http.requestJson(
+      `${resourcePath("processes", identifier)}/kill${query}`,
+      { method: "POST" },
+      requestOptions,
+    );
+  }
+
+  private control(
+    identifier: NodeIdentifier,
+    action: "play" | "pause",
+    requestOptions?: RequestOptions,
+  ): Promise<JsonApiResourceDocument<ProcessActionResource>> {
+    return this.http.requestJson(
+      `${resourcePath("processes", identifier)}/${action}`,
+      { method: "POST" },
+      requestOptions,
+    );
+  }
+
+  private processCollectionUrl(
+    identifier: NodeIdentifier,
+    collection: "paused" | "report",
+    options: { offset?: number; limit?: number },
+  ) {
+    const params = new URLSearchParams();
+    if (options.limit !== undefined) params.set("limit", String(options.limit));
+    if (options.offset !== undefined)
+      params.set("offset", String(options.offset));
+    const query = params.toString();
+    const path = `${resourcePath("processes", identifier)}/${collection}`;
+    return `${path}${query ? `?${query}` : ""}`;
   }
 }
