@@ -132,11 +132,11 @@ export class HttpClient implements AiidaHttpClient {
         signal: requestAbort.signal,
       });
 
-      const contentType = response.headers.get("content-type") ?? "";
-      const payload = this.isJson(contentType)
-        ? await response.json()
-        : undefined;
       if (!response.ok) {
+        const contentType = response.headers.get("content-type") ?? "";
+        const payload = this.isJson(contentType)
+          ? await response.json()
+          : undefined;
         throw this.createError(response.status, payload);
       }
 

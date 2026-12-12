@@ -255,6 +255,54 @@ describe("HttpClient", () => {
     );
   });
 
+  test("returns successful JSON responses as blobs without consuming the body", async () => {
+    const body = JSON.stringify({ values: [1, 2, 3] });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(body, {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      ),
+    );
+    const http = new HttpClient({ baseUrl: "https://api.example.org" });
+
+    const blob = await http.requestBlob("/nodes/uuid/download?format=json");
+
+    expect(await blob.text()).toBe(body);
+  });
+
+  test("parses JSON API errors from failed blob requests", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            errors: [
+              {
+                status: "404",
+                title: "Not Found",
+                detail: "The node export is unavailable.",
+              },
+            ],
+          }),
+          {
+            status: 404,
+            headers: { "content-type": "application/vnd.api+json" },
+          },
+        ),
+      ),
+    );
+    const http = new HttpClient({ baseUrl: "https://api.example.org" });
+
+    await expect(http.requestBlob("/nodes/uuid/download?format=json")).rejects
+      .toMatchObject({
+        statusCode: 404,
+        message: "The node export is unavailable.",
+      });
+  });
+
   test.each(["json", "blob"] as const)(
     "propagates caller cancellation for %s requests",
     async (responseType) => {
