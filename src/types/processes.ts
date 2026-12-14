@@ -76,6 +76,11 @@ export interface ProcessSubmission {
 }
 
 export interface ProcessesClient {
+  /** Download a terminated, sealed process's raw simulation files as a ZIP. */
+  dump(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<Blob>;
   submit(
     submission: ProcessSubmission,
     requestOptions?: RequestOptions,

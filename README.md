@@ -161,6 +161,7 @@ the process metadata as well as serializing the endpoint's top-level label.
 Process monitoring and controls use process-scoped routes:
 
 - `client.processes.status(identifier)`
+- `client.processes.dump(identifier, requestOptions)`
 - `client.processes.children(identifier, options)`
 - `client.processes.inputs(identifier, options)`
 - `client.processes.outputs(identifier, options)`
@@ -170,6 +171,15 @@ Process monitoring and controls use process-scoped routes:
 - `client.processes.play(identifier)`
 - `client.processes.pause(identifier)`
 - `client.processes.kill(identifier, force)`
+
+`dump()` calls `GET /processes/{identifier}/dump` and returns a `Blob` containing
+a ZIP of AiiDA's process dump. The process must be terminated and sealed.
+It includes stored simulation files from called subprocesses, not remote
+working-directory files, and is not an importable AiiDA archive. The endpoint
+is available in read-only mode. Request options support timeout, custom headers,
+and caller cancellation.
+For an importable provenance archive, use
+`client.nodes.download(identifier, "archive", options, requestOptions)` instead.
 
 CalcJob output reads return the full available snapshot when `offset` and
 `limit` are omitted. For incremental reads, pass an offset and limit; the

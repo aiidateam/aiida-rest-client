@@ -8,6 +8,79 @@ describe("AiidaRestClient processes", () => {
     vi.unstubAllGlobals();
   });
 
+  test("downloads a process dump as a Blob with request options", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response("raw process ZIP", {
+        headers: { "content-type": "application/zip" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+
+    const blob = await client.processes.dump(42, {
+      timeout: 4_200,
+      headers: { "X-Request-ID": "process-dump" },
+    });
+
+    expect(blob).toBeInstanceOf(Blob);
+    expect(await blob.text()).toBe("raw process ZIP");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/processes/42/dump",
+      expect.objectContaining({
+        method: "GET",
+        headers: expect.objectContaining({
+          Accept: "*/*",
+          "X-Request-ID": "process-dump",
+        }),
+      }),
+    );
+  });
+
+  test("preserves JSON:API validation errors from process dumps", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            errors: [
+              { title: "InvalidOperation", detail: "Process is still running" },
+            ],
+          }),
+          { status: 422, headers: { "content-type": "application/vnd.api+json" } },
+        ),
+      ),
+    );
+    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+    await expect(client.processes.dump("process-uuid")).rejects.toMatchObject({
+      name: "JsonApiError",
+      statusCode: 422,
+      message: "Process is still running",
+    });
+  });
+
+  test("forwards caller cancellation to process dump requests", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_input: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          const signal = init?.signal;
+          if (!signal) throw new Error("Missing download request signal");
+          signal.addEventListener("abort", () => reject(signal.reason), {
+            once: true,
+          });
+        }),
+      ),
+    );
+    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+    const controller = new AbortController();
+    const request = client.processes.dump("process-uuid", {
+      signal: controller.signal,
+    });
+    const error = new DOMException("Caller cancelled", "AbortError");
+    controller.abort(error);
+    await expect(request).rejects.toBe(error);
+  });
+
   test("creates a process through the JSON:API endpoint", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(

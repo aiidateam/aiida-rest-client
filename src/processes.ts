@@ -1,7 +1,7 @@
 import type {
   JsonApiCollectionDocument,
   JsonApiResourceDocument,
-  JsonHttpClient,
+  AiidaHttpClient,
 } from "./types";
 import type {
   CollectionQueryOptions,
@@ -22,7 +22,18 @@ import type {
 import { collectionPath, resourcePath } from "./query";
 
 export class ProcessesClientImpl implements ProcessesClient {
-  constructor(private readonly http: JsonHttpClient) {}
+  constructor(private readonly http: AiidaHttpClient) {}
+
+  dump(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<Blob> {
+    return this.http.requestBlob(
+      `${resourcePath("processes", identifier)}/dump`,
+      { method: "GET" },
+      requestOptions,
+    );
+  }
 
   submit(
     submission: ProcessSubmission,
