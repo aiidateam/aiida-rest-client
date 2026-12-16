@@ -7,6 +7,7 @@ export interface ServerInfo {
   api_prefix: string;
   aiida_version: string;
   profile_name: string | null;
+  profile_uuid: string | null;
   read_only: boolean;
 }
 

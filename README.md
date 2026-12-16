@@ -147,8 +147,10 @@ Group identifiers are UUIDs.
 - `client.server.endpoints()`
 - `client.server.endpointsTable()`
 
-`info()` reports the API's loaded `profile_name` (or `null` if no profile is
-loaded) and whether its state-changing routes are disabled in `read_only`.
+`info()` reports the API's loaded `profile_name` and `profile_uuid` (or `null`
+if no profile is loaded), and whether state-changing routes are disabled in
+`read_only`. The UUID identifies the profile configuration, not the API's
+authenticity; copied profiles can share a UUID.
 These fields require a server version that provides them.
 
 `endpointsTable()` returns the server's HTML endpoint table as a string.
