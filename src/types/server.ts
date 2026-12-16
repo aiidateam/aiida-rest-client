@@ -6,6 +6,8 @@ export interface ServerInfo {
   api_revision_version: string;
   api_prefix: string;
   aiida_version: string;
+  profile_name: string | null;
+  read_only: boolean;
 }
 
 export interface ServerEndpoint {
