@@ -25,6 +25,7 @@ describe("AiidaRestClient users", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -35,11 +36,11 @@ describe("AiidaRestClient users", () => {
     await client.users.get(4, ["groups"]);
 
     expect(requestUrls).toEqual([
-      "/v0/users/schema",
-      "/v0/users/projections",
-      "/v0/users/default",
-      "/v0/users?page%5Blimit%5D=3",
-      "/v0/users/4?include=groups",
+      "/v0/profiles/12345678123442348234123456789abc/users/schema",
+      "/v0/profiles/12345678123442348234123456789abc/users/projections",
+      "/v0/profiles/12345678123442348234123456789abc/users/default",
+      "/v0/profiles/12345678123442348234123456789abc/users?page%5Blimit%5D=3",
+      "/v0/profiles/12345678123442348234123456789abc/users/4?include=groups",
     ]);
   });
 });

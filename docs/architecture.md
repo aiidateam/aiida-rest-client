@@ -37,6 +37,8 @@ are available from the `aiida-rest-client/types` subpath.
 
 - Keep endpoint paths, query serialization, headers, and body parsing
   centralized in the client/HTTP layers.
+- Server and profile discovery use the global API prefix; profile-dependent
+  methods require a selected UUID and use its profile-scoped prefix.
 - Convert failed JSON:API responses to `JsonApiError` while preserving status
   and error details.
 - Treat response bodies as single-use. Successful download methods return a

@@ -9,5 +9,8 @@ export interface RequestOptions {
 
 export interface ClientConfig extends RequestOptions {
   baseUrl: string;
+  /** Versioned API prefix, excluding any profile scope. */
   apiPrefix?: string;
+  /** Profile UUID required for profile-dependent operations. */
+  profileUuid?: string;
 }

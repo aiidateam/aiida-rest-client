@@ -18,11 +18,20 @@ npm install aiida-rest-client
 import { createAiidaRestClient } from "aiida-rest-client";
 import type { AiidaRestClient } from "aiida-rest-client/types";
 
-const client: AiidaRestClient = createAiidaRestClient({
+const connection = {
   baseUrl: "http://127.0.0.1:8000",
   apiPrefix: "/v0",
   timeout: 30_000,
   headers: { "X-Client-Name": "example" },
+};
+const discovery = createAiidaRestClient(connection);
+const profiles = await discovery.profiles.list();
+if (profiles.data.length !== 1) {
+  throw new Error("Select an available AiiDA profile.");
+}
+const client: AiidaRestClient = createAiidaRestClient({
+  ...connection,
+  profileUuid: profiles.data[0].id,
 });
 
 const status = await client.daemon.status({
@@ -34,6 +43,10 @@ const workers = await client.daemon.workers();
 
 Runtime values are exported from `aiida-rest-client`; public TypeScript types
 are exported from `aiida-rest-client/types`.
+`apiPrefix` identifies the global versioned API; `profileUuid` selects the
+profile for all profile-dependent methods. Server and profile discovery methods
+remain global. Profile-dependent methods reject locally when no UUID is set.
+Keep the selected UUID stable for the lifetime of an application session.
 
 Every endpoint accepts an optional `RequestOptions` object as its last
 argument. It can override the client-level `timeout` (in milliseconds), set
@@ -143,6 +156,7 @@ Group identifiers are UUIDs.
 
 ### Server
 
+- `client.profiles.list()`
 - `client.server.info()`
 - `client.server.endpoints()`
 - `client.server.endpointsTable()`
@@ -152,6 +166,9 @@ if no profile is loaded), and whether state-changing routes are disabled in
 `read_only`. The UUID identifies the profile configuration, not the API's
 authenticity; copied profiles can share a UUID.
 These fields require a server version that provides them.
+`profiles.list()` returns a JSON:API collection of available profile UUIDs and
+names. `profile_scoped` indicates profile-dependent routes enforce their UUID;
+older servers may omit this capability.
 
 `endpointsTable()` returns the server's HTML endpoint table as a string.
 
@@ -198,7 +215,7 @@ was reset.
 - `client.plugins.post<TRequest, TResponse>(pluginName, endpointPath, request, requestOptions)`
 
 Plugin endpoints are mounted by `aiida-restapi` under
-`/v0/plugins/{entry-point-name}/`. `endpointPath` is relative to that namespace
+`/v0/profiles/{profile_uuid}/plugins/{entry-point-name}/`. `endpointPath` is relative to that namespace
 and contains path segments without a leading slash. The plugin response type is
 defined by the plugin package, so provide it as the generic response type:
 

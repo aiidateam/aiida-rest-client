@@ -17,6 +17,7 @@ describe("AiidaRestClient plugins", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -30,7 +31,7 @@ describe("AiidaRestClient plugins", () => {
     ).resolves.toEqual({ value: 42 });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/plugins/aiidalab_qe/defaults/protocol/balanced?include=smearing&count=2",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/plugins/aiidalab_qe/defaults/protocol/balanced?include=smearing&count=2",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -44,6 +45,7 @@ describe("AiidaRestClient plugins", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
     const request = {
@@ -60,7 +62,7 @@ describe("AiidaRestClient plugins", () => {
     ).resolves.toEqual({ moments: { Fe: 2.5 } });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/plugins/aiidalab_qe/defaults/structure",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/plugins/aiidalab_qe/defaults/structure",
       expect.objectContaining({
         method: "POST",
         headers: {
@@ -78,16 +80,16 @@ describe("AiidaRestClient plugins", () => {
     ["nodes//metadata", "Plugin endpoint paths"],
   ])("rejects unsafe plugin endpoint path %s", (path, message) => {
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
-    expect(() => client.plugins.get("aiidalab_qe", path)).toThrow(
-      message,
-    );
+    expect(() => client.plugins.get("aiidalab_qe", path)).toThrow(message);
   });
 
   test("rejects invalid plugin names", () => {
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 

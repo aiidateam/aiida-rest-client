@@ -8,6 +8,8 @@ export interface ServerInfo {
   aiida_version: string;
   profile_name: string | null;
   profile_uuid: string | null;
+  /** Older API servers omit this capability. */
+  profile_scoped?: boolean;
   read_only: boolean;
 }
 

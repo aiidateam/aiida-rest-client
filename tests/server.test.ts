@@ -30,6 +30,7 @@ describe("AiidaRestClient server", () => {
               aiida_version: "2.9.4",
               profile_name: "default",
               profile_uuid: "76c1060c641d4c919057b1ae2f140c5b",
+              profile_scoped: true,
               read_only: false,
             }
           : { endpoints: [] };
@@ -47,6 +48,7 @@ describe("AiidaRestClient server", () => {
       api_prefix: "/v0",
       profile_name: "default",
       profile_uuid: "76c1060c641d4c919057b1ae2f140c5b",
+      profile_scoped: true,
       read_only: false,
     });
     await expect(client.server.endpoints()).resolves.toEqual({ endpoints: [] });

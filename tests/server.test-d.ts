@@ -7,5 +7,6 @@ test("server info exposes the API profile and read-only state", () => {
 
   expectTypeOf<Info["profile_name"]>().toEqualTypeOf<string | null>();
   expectTypeOf<Info["profile_uuid"]>().toEqualTypeOf<string | null>();
+  expectTypeOf<Info["profile_scoped"]>().toEqualTypeOf<boolean | undefined>();
   expectTypeOf<Info["read_only"]>().toEqualTypeOf<boolean>();
 });

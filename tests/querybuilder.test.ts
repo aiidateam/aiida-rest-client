@@ -25,6 +25,7 @@ describe("QueryBuilderClient", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
       apiPrefix: "/v0",
     });
@@ -49,7 +50,7 @@ describe("QueryBuilderClient", () => {
     ).resolves.toEqual(response);
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/querybuilder?full=true",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/querybuilder?full=true",
       expect.objectContaining({
         method: "POST",
         headers: expect.objectContaining({

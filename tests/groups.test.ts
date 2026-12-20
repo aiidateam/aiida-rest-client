@@ -25,6 +25,7 @@ describe("AiidaRestClient groups", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -37,13 +38,13 @@ describe("AiidaRestClient groups", () => {
     await client.groups.extras("group-uuid", ["parent"]);
 
     expect(requestUrls).toEqual([
-      "/v0/groups/schema",
-      "/v0/groups/projections",
-      "/v0/groups?page%5Blimit%5D=5",
-      "/v0/groups/group-uuid?include=user",
-      "/v0/groups/group-uuid/user",
-      "/v0/groups/group-uuid/nodes?page%5Blimit%5D=7",
-      "/v0/groups/group-uuid/extras?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/groups/schema",
+      "/v0/profiles/12345678123442348234123456789abc/groups/projections",
+      "/v0/profiles/12345678123442348234123456789abc/groups?page%5Blimit%5D=5",
+      "/v0/profiles/12345678123442348234123456789abc/groups/group-uuid?include=user",
+      "/v0/profiles/12345678123442348234123456789abc/groups/group-uuid/user",
+      "/v0/profiles/12345678123442348234123456789abc/groups/group-uuid/nodes?page%5Blimit%5D=7",
+      "/v0/profiles/12345678123442348234123456789abc/groups/group-uuid/extras?include=parent",
     ]);
   });
 });

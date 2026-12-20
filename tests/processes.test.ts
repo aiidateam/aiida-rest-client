@@ -15,7 +15,10 @@ describe("AiidaRestClient processes", () => {
       }),
     );
     vi.stubGlobal("fetch", fetchMock);
-    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
 
     const blob = await client.processes.dump(42, {
       timeout: 4_200,
@@ -25,7 +28,7 @@ describe("AiidaRestClient processes", () => {
     expect(blob).toBeInstanceOf(Blob);
     expect(await blob.text()).toBe("raw process ZIP");
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/processes/42/dump",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/processes/42/dump",
       expect.objectContaining({
         method: "GET",
         headers: expect.objectContaining({
@@ -46,11 +49,17 @@ describe("AiidaRestClient processes", () => {
               { title: "InvalidOperation", detail: "Process is still running" },
             ],
           }),
-          { status: 422, headers: { "content-type": "application/vnd.api+json" } },
+          {
+            status: 422,
+            headers: { "content-type": "application/vnd.api+json" },
+          },
         ),
       ),
     );
-    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
     await expect(client.processes.dump("process-uuid")).rejects.toMatchObject({
       name: "JsonApiError",
       statusCode: 422,
@@ -61,17 +70,21 @@ describe("AiidaRestClient processes", () => {
   test("forwards caller cancellation to process dump requests", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn((_input: RequestInfo | URL, init?: RequestInit) =>
-        new Promise<Response>((_resolve, reject) => {
-          const signal = init?.signal;
-          if (!signal) throw new Error("Missing download request signal");
-          signal.addEventListener("abort", () => reject(signal.reason), {
-            once: true,
-          });
-        }),
+      vi.fn(
+        (_input: RequestInfo | URL, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            const signal = init?.signal;
+            if (!signal) throw new Error("Missing download request signal");
+            signal.addEventListener("abort", () => reject(signal.reason), {
+              once: true,
+            });
+          }),
       ),
     );
-    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
     const controller = new AbortController();
     const request = client.processes.dump("process-uuid", {
       signal: controller.signal,
@@ -99,6 +112,7 @@ describe("AiidaRestClient processes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
     const requestOptions = {
@@ -119,7 +133,7 @@ describe("AiidaRestClient processes", () => {
     ).resolves.toMatchObject({ data: { id: "process-uuid" } });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/processes",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/processes",
       expect.objectContaining({
         method: "POST",
         headers: expect.objectContaining({
@@ -161,6 +175,7 @@ describe("AiidaRestClient processes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -184,14 +199,14 @@ describe("AiidaRestClient processes", () => {
       method: (init as RequestInit).method,
     }));
     expect(requests.map(({ url }) => url.pathname)).toEqual([
-      "/v0/processes/process-uuid/status",
-      "/v0/processes/process-uuid/children",
-      "/v0/processes/process-uuid/paused",
-      "/v0/processes/process-uuid/report",
-      "/v0/processes/calculations/calcjob-uuid/output",
-      "/v0/processes/process-uuid/play",
-      "/v0/processes/process-uuid/pause",
-      "/v0/processes/process-uuid/kill",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/status",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/children",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/paused",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/report",
+      "/v0/profiles/12345678123442348234123456789abc/processes/calculations/calcjob-uuid/output",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/play",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/pause",
+      "/v0/profiles/12345678123442348234123456789abc/processes/process-uuid/kill",
     ]);
     expect(requests[1].url.searchParams.get("page[limit]")).toBe("25");
     expect(requests[1].url.searchParams.get("page[offset]")).toBe("50");

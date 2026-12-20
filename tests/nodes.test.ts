@@ -17,6 +17,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -27,7 +28,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filter%5Bnode_type%5D%5Beq%5D=%22data.core.structure.StructureData.%22&sort=-ctime&page%5Blimit%5D=25&page%5Boffset%5D=50",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes?filter%5Bnode_type%5D%5Beq%5D=%22data.core.structure.StructureData.%22&sort=-ctime&page%5Blimit%5D=25&page%5Boffset%5D=50",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -41,6 +42,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -53,7 +55,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filter%5Blabel%5D%5Blike%5D=%22Si%25%22&filter%5Battributes.value%5D%5Bge%5D=2&filter%5Battributes.value%5D%5Blt%5D=10&filter%5Buuid%5D%5Bin%5D=%5B%22one%22%2C%22two%22%5D",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes?filter%5Blabel%5D%5Blike%5D=%22Si%25%22&filter%5Battributes.value%5D%5Bge%5D=2&filter%5Battributes.value%5D%5Blt%5D=10&filter%5Buuid%5D%5Bin%5D=%5B%22one%22%2C%22two%22%5D",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -67,6 +69,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -77,7 +80,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes?filter%5Battributes.input_plugin%5D%5B%7Eeq%5D=%22quantumespresso.pw%22",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes?filter%5Battributes.input_plugin%5D%5B%7Eeq%5D=%22quantumespresso.pw%22",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -109,13 +112,14 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
     const response = await client.nodes.links("node/uuid", "outgoing");
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes/node%2Fuuid/links?direction=outgoing",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes/node%2Fuuid/links?direction=outgoing",
       expect.objectContaining({ method: "GET" }),
     );
     expect(response.data[0].relationships?.target?.data?.id).toBe(
@@ -141,6 +145,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -149,7 +154,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes/node-uuid/attributes",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes/node-uuid/attributes",
       expect.objectContaining({ method: "GET" }),
     );
   });
@@ -174,6 +179,7 @@ describe("AiidaRestClient nodes", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -203,22 +209,22 @@ describe("AiidaRestClient nodes", () => {
         return `${parsed.pathname}${parsed.search}`;
       }),
     ).toEqual([
-      "/v0/nodes/schema?type=data.core.structure.StructureData.&which=read",
-      "/v0/nodes/projections?type=data.core.structure.StructureData.",
-      "/v0/nodes/statistics?user=7",
-      "/v0/nodes/download_formats",
-      "/v0/nodes/types",
-      "/v0/nodes",
-      "/v0/nodes/123",
-      "/v0/nodes/123/user",
-      "/v0/nodes/123/computer",
-      "/v0/nodes/123/groups",
-      "/v0/nodes/123/attributes?include=parent",
-      "/v0/nodes/123/extras?include=parent",
-      "/v0/nodes/123/links?direction=incoming",
-      "/v0/nodes/123/repo/metadata?include=parent",
-      "/v0/nodes/123/repo/contents?filename=path%2Fstructure.json",
-      "/v0/nodes/123/download?format=archive&options=%7B%22include%22%3A%5B%22groups%22%5D%7D",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/schema?type=data.core.structure.StructureData.&which=read",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/projections?type=data.core.structure.StructureData.",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/statistics?user=7",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/download_formats",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/types",
+      "/v0/profiles/12345678123442348234123456789abc/nodes",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/user",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/computer",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/groups",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/attributes?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/extras?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/links?direction=incoming",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/repo/metadata?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/repo/contents?filename=path%2Fstructure.json",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/download?format=archive&options=%7B%22include%22%3A%5B%22groups%22%5D%7D",
     ]);
   });
 
@@ -242,6 +248,7 @@ describe("AiidaRestClient nodes", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -271,22 +278,22 @@ describe("AiidaRestClient nodes", () => {
         return `${parsed.pathname}${parsed.search}`;
       }),
     ).toEqual([
-      "/v0/nodes/schema?type=data.core.structure.StructureData.&which=read",
-      "/v0/nodes/projections?type=data.core.structure.StructureData.",
-      "/v0/nodes/statistics?user=7",
-      "/v0/nodes/download_formats",
-      "/v0/nodes/types",
-      "/v0/nodes",
-      "/v0/nodes/123",
-      "/v0/nodes/123/user",
-      "/v0/nodes/123/computer",
-      "/v0/nodes/123/groups",
-      "/v0/nodes/123/attributes?include=parent",
-      "/v0/nodes/123/extras?include=parent",
-      "/v0/nodes/123/links?direction=incoming",
-      "/v0/nodes/123/repo/metadata?include=parent",
-      "/v0/nodes/123/repo/contents?filename=path%2Fstructure.json",
-      "/v0/nodes/123/download?format=archive&options=%7B%22include%22%3A%5B%22groups%22%5D%7D",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/schema?type=data.core.structure.StructureData.&which=read",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/projections?type=data.core.structure.StructureData.",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/statistics?user=7",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/download_formats",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/types",
+      "/v0/profiles/12345678123442348234123456789abc/nodes",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/user",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/computer",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/groups",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/attributes?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/extras?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/links?direction=incoming",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/repo/metadata?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/repo/contents?filename=path%2Fstructure.json",
+      "/v0/profiles/12345678123442348234123456789abc/nodes/123/download?format=archive&options=%7B%22include%22%3A%5B%22groups%22%5D%7D",
     ]);
   });
 
@@ -308,6 +315,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
     const request = {
@@ -339,7 +347,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes",
       expect.objectContaining({
         method: "POST",
         headers: {
@@ -370,6 +378,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
     const request = {
@@ -381,15 +390,15 @@ describe("AiidaRestClient nodes", () => {
       type: "application/octet-stream",
     });
 
-    await expect(client.nodes.fileUpload(request, [file])).resolves.toMatchObject(
-      {
-        data: { id: "created-upf-uuid" },
-      },
-    );
+    await expect(
+      client.nodes.fileUpload(request, [file]),
+    ).resolves.toMatchObject({
+      data: { id: "created-upf-uuid" },
+    });
 
     const [, init] = fetchMock.mock.calls[0];
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes/file-upload",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes/file-upload",
       expect.objectContaining({ method: "POST" }),
     );
     expect(init?.headers).toEqual({ Accept: "application/json" });
@@ -420,6 +429,7 @@ describe("AiidaRestClient nodes", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
     const request = {
@@ -434,7 +444,7 @@ describe("AiidaRestClient nodes", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/nodes/structure-uuid",
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes/structure-uuid",
       expect.objectContaining({
         method: "PATCH",
         headers: {

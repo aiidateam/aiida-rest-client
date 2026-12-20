@@ -4,6 +4,7 @@ import { GroupsClientImpl } from "./groups";
 import { HttpClient } from "./http";
 import { NodesClientImpl } from "./nodes";
 import { PluginsClientImpl } from "./plugins";
+import { ProfilesClientImpl } from "./profiles";
 import { ProcessesClientImpl } from "./processes";
 import { QueryBuilderClientImpl } from "./querybuilder";
 import { ServerClientImpl } from "./server";
@@ -16,6 +17,7 @@ import type {
   NodesClient,
   ProcessesClient,
   PluginsClient,
+  ProfilesClient,
   QueryBuilderClient,
   ServerClient,
   UsersClient,
@@ -28,26 +30,46 @@ class AiidaRestClientImpl implements AiidaRestClient {
   readonly nodes: NodesClient;
   readonly processes: ProcessesClient;
   readonly plugins: PluginsClient;
+  readonly profiles: ProfilesClient;
   readonly queryBuilder: QueryBuilderClient;
   readonly server: ServerClient;
   readonly users: UsersClient;
 
   constructor(config: ClientConfig) {
     const apiPrefix = (config.apiPrefix ?? "/v0").replace(/\/$/, "");
-    const http = new HttpClient({
+    const globalHttp = new HttpClient({
       ...config,
       baseUrl: `${config.baseUrl.replace(/\/$/, "")}`,
       apiPrefix,
     });
+
+    if (
+      config.profileUuid !== undefined &&
+      !/^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(
+        config.profileUuid,
+      )
+    ) {
+      throw new Error("profileUuid must be a valid UUID.");
+    }
+    const missingProfile = async (): Promise<never> => {
+      throw new Error("A profile UUID is required for this operation.");
+    };
+    const http = config.profileUuid
+      ? new HttpClient({
+          ...config,
+          apiPrefix: `${apiPrefix}/profiles/${config.profileUuid}`,
+        })
+      : { requestJson: missingProfile, requestBlob: missingProfile };
 
     this.computers = new ComputersClientImpl(http);
     this.daemon = new DaemonClientImpl(http);
     this.groups = new GroupsClientImpl(http);
     this.nodes = new NodesClientImpl(http);
     this.plugins = new PluginsClientImpl(http);
+    this.profiles = new ProfilesClientImpl(globalHttp);
     this.processes = new ProcessesClientImpl(http);
     this.queryBuilder = new QueryBuilderClientImpl(http);
-    this.server = new ServerClientImpl(http);
+    this.server = new ServerClientImpl(globalHttp);
     this.users = new UsersClientImpl(http);
   }
 }

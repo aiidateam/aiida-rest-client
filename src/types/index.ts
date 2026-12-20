@@ -9,6 +9,7 @@ export type * from "./jsonapi";
 export type * from "./nodes";
 export type * from "./processes";
 export type * from "./plugins";
+export type * from "./profiles";
 export type * from "./querybuilder";
 export type * from "./server";
 export type * from "./users";

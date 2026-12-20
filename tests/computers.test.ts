@@ -25,6 +25,7 @@ describe("AiidaRestClient computers", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
       baseUrl: "https://api.example.org",
     });
 
@@ -36,12 +37,12 @@ describe("AiidaRestClient computers", () => {
     await client.computers.metadata("computer-uuid", ["parent"]);
 
     expect(requestUrls).toEqual([
-      "/v0/computers/schema",
-      "/v0/computers/schema?which=write",
-      "/v0/computers/projections",
-      "/v0/computers?page%5Blimit%5D=2",
-      "/v0/computers/computer-uuid?include=user",
-      "/v0/computers/computer-uuid/metadata?include=parent",
+      "/v0/profiles/12345678123442348234123456789abc/computers/schema",
+      "/v0/profiles/12345678123442348234123456789abc/computers/schema?which=write",
+      "/v0/profiles/12345678123442348234123456789abc/computers/projections",
+      "/v0/profiles/12345678123442348234123456789abc/computers?page%5Blimit%5D=2",
+      "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid?include=user",
+      "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/metadata?include=parent",
     ]);
   });
 });
