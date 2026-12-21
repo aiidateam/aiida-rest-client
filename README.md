@@ -126,11 +126,23 @@ its Computer to a User.
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
 - `client.computers.configuration(identifier, requestOptions)`
+- `client.computers.configure(computerUuid, options, requestOptions)`
 - `client.computers.create(request, requestOptions)`
 
 `configuration` reports whether a Computer is configured for the profile's
 default user and, if so, whether it is enabled. It never returns authentication
 parameters.
+
+`configure` partially updates the default user's transport options. It supports
+only `core.local` and `core.ssh`; SSH requires `RejectPolicy`. A configured
+`proxy_command` runs on the API host when the transport connects. Omitted
+options are unchanged, concurrent updates should be serialized, and the response
+does not expose authentication parameters. Establish trusted host keys
+separately before connecting.
+
+Pass `{ expectedConfigured: false }` as the third argument to reject an update
+if configuration presence has changed. This is not an atomic or versioned
+concurrency check. The same argument also accepts ordinary request options.
 
 Computer identifiers are UUIDs. Creation uses the REST API's Computer write
 model and does not configure its transport for the user:

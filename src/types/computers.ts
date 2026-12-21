@@ -20,6 +20,33 @@ export type ComputerConfigurationDocument = JsonApiResourceDocument<
   JsonApiResource<ComputerConfigurationAttributes>
 >;
 
+/** Supported options for core.local and core.ssh; omitted options are unchanged. */
+export interface ComputerConfigurationOptions {
+  username?: string;
+  port?: number;
+  look_for_keys?: boolean;
+  key_filename?: string;
+  timeout?: number;
+  allow_agent?: boolean;
+  proxy_jump?: string;
+  proxy_command?: string;
+  compress?: boolean;
+  gss_auth?: boolean;
+  gss_kex?: boolean;
+  gss_deleg_creds?: boolean;
+  gss_host?: string;
+  load_system_host_keys?: boolean;
+  key_policy?: "RejectPolicy";
+  use_login_shell?: boolean;
+  safe_interval?: number;
+}
+
+/** Request controls for a Computer configuration update. */
+export interface ComputerConfigureRequestOptions extends RequestOptions {
+  /** Reject if configuration presence has changed; not a version check. */
+  expectedConfigured?: boolean;
+}
+
 export interface ComputerCreateRequest {
   label: string;
   hostname: string;
@@ -56,5 +83,10 @@ export interface ComputersClient {
   configuration(
     identifier: NodeIdentifier,
     requestOptions?: RequestOptions,
+  ): Promise<ComputerConfigurationDocument>;
+  configure(
+    computerUuid: string,
+    options: ComputerConfigurationOptions,
+    requestOptions?: ComputerConfigureRequestOptions,
   ): Promise<ComputerConfigurationDocument>;
 }

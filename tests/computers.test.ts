@@ -107,4 +107,77 @@ describe("AiidaRestClient computers", () => {
       expect.objectContaining({ method: "GET" }),
     );
   });
+
+  test("configures a computer using the JSON:API resource contract", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            type: "computer-configuration",
+            id: "computer-uuid",
+            attributes: { configured: true, enabled: true },
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/vnd.api+json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    const options = { use_login_shell: false, safe_interval: 2, proxy_command: "custom-proxy example.test" };
+
+    await expect(client.computers.configure("computer-uuid", options)).resolves.toMatchObject({
+      data: { attributes: { configured: true, enabled: true } },
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/configuration",
+      expect.objectContaining({
+        method: "PATCH",
+        headers: expect.objectContaining({ "Content-Type": "application/vnd.api+json" }),
+        body: JSON.stringify({
+          data: { type: "computer-configuration", id: "computer-uuid", attributes: options },
+        }),
+      }),
+    );
+  });
+
+  test.each([false, true])("sends the %s configuration presence precondition", async (expectedConfigured) => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            type: "computer-configuration",
+            id: "computer-uuid",
+            attributes: { configured: true, enabled: true },
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/vnd.api+json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    await client.computers.configure("computer-uuid", { username: "alice" }, {
+      expectedConfigured,
+      headers: { "X-Test": "present" },
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/computers/computer-uuid/configuration"),
+      expect.objectContaining({
+        headers: expect.objectContaining({ "X-Test": "present" }),
+        body: JSON.stringify({
+          data: {
+            type: "computer-configuration",
+            id: "computer-uuid",
+            attributes: { username: "alice" },
+            meta: { expected_configured: expectedConfigured },
+          },
+        }),
+      }),
+    );
+  });
 });

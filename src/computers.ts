@@ -3,6 +3,8 @@ import type { RequestOptions } from "./types/config";
 import type {
   ComputerCollectionDocument,
   ComputerConfigurationDocument,
+  ComputerConfigurationOptions,
+  ComputerConfigureRequestOptions,
   ComputerCreateRequest,
   ComputerResourceDocument,
   ComputersClient,
@@ -97,6 +99,32 @@ export class ComputersClientImpl implements ComputersClient {
       `${resourcePath("computers", identifier)}/configuration`,
       { method: "GET" },
       requestOptions,
+    );
+  }
+
+  configure(
+    computerUuid: string,
+    options: ComputerConfigurationOptions,
+    requestOptions?: ComputerConfigureRequestOptions,
+  ): Promise<ComputerConfigurationDocument> {
+    const { expectedConfigured, ...httpOptions } = requestOptions ?? {};
+    return this.http.requestJson(
+      `${resourcePath("computers", computerUuid)}/configuration`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/vnd.api+json" },
+        body: JSON.stringify({
+          data: {
+            type: "computer-configuration",
+            id: computerUuid,
+            attributes: options,
+            ...(expectedConfigured === undefined
+              ? {}
+              : { meta: { expected_configured: expectedConfigured } }),
+          },
+        }),
+      },
+      httpOptions,
     );
   }
 }
