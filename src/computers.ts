@@ -2,6 +2,7 @@ import type { AiidaHttpClient } from "./types";
 import type { RequestOptions } from "./types/config";
 import type {
   ComputerCollectionDocument,
+  ComputerConfigurationDocument,
   ComputerCreateRequest,
   ComputerResourceDocument,
   ComputersClient,
@@ -84,6 +85,17 @@ export class ComputersClientImpl implements ComputersClient {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(request),
       },
+      requestOptions,
+    );
+  }
+
+  configuration(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerConfigurationDocument> {
+    return this.http.requestJson(
+      `${resourcePath("computers", identifier)}/configuration`,
+      { method: "GET" },
       requestOptions,
     );
   }

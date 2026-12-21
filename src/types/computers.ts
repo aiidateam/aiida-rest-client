@@ -13,6 +13,13 @@ export type ComputerCollectionDocument =
 export type ComputerResourceDocument =
   JsonApiResourceDocument<ComputerResource>;
 
+export type ComputerConfigurationAttributes =
+  | { configured: false; enabled?: never }
+  | { configured: true; enabled: boolean };
+export type ComputerConfigurationDocument = JsonApiResourceDocument<
+  JsonApiResource<ComputerConfigurationAttributes>
+>;
+
 export interface ComputerCreateRequest {
   label: string;
   hostname: string;
@@ -46,4 +53,8 @@ export interface ComputersClient {
     request: ComputerCreateRequest,
     requestOptions?: RequestOptions,
   ): Promise<ComputerResourceDocument>;
+  configuration(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerConfigurationDocument>;
 }

@@ -79,4 +79,32 @@ describe("AiidaRestClient computers", () => {
       expect.objectContaining({ method: "POST", body: JSON.stringify(computer) }),
     );
   });
+
+  test("retrieves default-user computer configuration without authentication parameters", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            type: "computer-configuration",
+            id: "computer-uuid",
+            attributes: { configured: true, enabled: false },
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/vnd.api+json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+
+    await expect(client.computers.configuration("computer-uuid")).resolves.toMatchObject({
+      data: { attributes: { configured: true, enabled: false } },
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/configuration",
+      expect.objectContaining({ method: "GET" }),
+    );
+  });
 });

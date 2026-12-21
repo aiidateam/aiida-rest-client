@@ -125,7 +125,12 @@ its Computer to a User.
 - `client.computers.list(options, requestOptions)`
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
+- `client.computers.configuration(identifier, requestOptions)`
 - `client.computers.create(request, requestOptions)`
+
+`configuration` reports whether a Computer is configured for the profile's
+default user and, if so, whether it is enabled. It never returns authentication
+parameters.
 
 Computer identifiers are UUIDs. Creation uses the REST API's Computer write
 model and does not configure its transport for the user:
