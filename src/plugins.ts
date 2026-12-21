@@ -55,14 +55,23 @@ export class PluginsClientImpl implements PluginsClient {
     request: TRequest,
     requestOptions?: RequestOptions,
   ): Promise<TResponse> {
+    const requestHeaders = { ...requestOptions?.headers };
+    const contentType =
+      new Headers(requestHeaders).get("content-type") ?? "application/json";
+    for (const name of Object.keys(requestHeaders)) {
+      if (name.toLowerCase() === "content-type") delete requestHeaders[name];
+    }
     return this.http.requestJson(
       pluginPath(pluginName, endpointPath),
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": contentType },
         body: JSON.stringify(request),
       },
-      requestOptions,
+      requestOptions && {
+        ...requestOptions,
+        headers: requestHeaders,
+      },
     );
   }
 }

@@ -217,7 +217,10 @@ was reset.
 Plugin endpoints are mounted by `aiida-restapi` under
 `/v0/profiles/{profile_uuid}/plugins/{entry-point-name}/`. `endpointPath` is relative to that namespace
 and contains path segments without a leading slash. The plugin response type is
-defined by the plugin package, so provide it as the generic response type:
+defined by the plugin package, so provide it as the generic response type.
+`plugins.post` defaults to `application/json`; pass a `Content-Type` request
+header of `application/vnd.api+json` when the request body is a JSON:API
+document:
 
 ```ts
 interface ProtocolDefaults {
