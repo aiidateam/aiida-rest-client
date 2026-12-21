@@ -22,6 +22,7 @@ describe("AiidaRestClient computers", () => {
         status: 200,
         headers: { "content-type": "application/vnd.api+json" },
       });
+
     });
     vi.stubGlobal("fetch", fetchMock);
     const client = createAiidaRestClient({
@@ -44,5 +45,38 @@ describe("AiidaRestClient computers", () => {
       "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid?include=user",
       "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/metadata?include=parent",
     ]);
+  });
+
+  test("creates a computer in the selected profile", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: { type: "computers", id: "123", attributes: { label: "local" } },
+        }),
+        {
+          status: 200,
+          headers: { "content-type": "application/vnd.api+json" },
+        },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    const computer = {
+      label: "local",
+      hostname: "localhost",
+      transport_type: "core.local",
+      scheduler_type: "core.direct",
+    };
+
+    await expect(client.computers.create(computer)).resolves.toMatchObject({
+      data: { id: "123", attributes: { label: "local" } },
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers",
+      expect.objectContaining({ method: "POST", body: JSON.stringify(computer) }),
+    );
   });
 });

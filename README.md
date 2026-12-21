@@ -125,8 +125,19 @@ its Computer to a User.
 - `client.computers.list(options, requestOptions)`
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
+- `client.computers.create(request, requestOptions)`
 
-Computer identifiers are UUIDs.
+Computer identifiers are UUIDs. Creation uses the REST API's Computer write
+model and does not configure its transport for the user:
+
+```ts
+const computer = await client.computers.create({
+  label: "localhost",
+  hostname: "localhost",
+  transport_type: "core.local",
+  scheduler_type: "core.direct",
+});
+```
 
 ### Users
 

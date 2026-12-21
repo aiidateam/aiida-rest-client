@@ -4,7 +4,7 @@ import type {
   JsonApiResourceDocument,
 } from "./jsonapi";
 import type { RequestOptions } from "./config";
-import type { CollectionQueryOptions, NodeIdentifier } from "./nodes";
+import type { CollectionQueryOptions, JsonValue, NodeIdentifier } from "./nodes";
 import type { EntitySchemaOptions } from "./entities";
 
 export type ComputerResource = JsonApiResource;
@@ -12,6 +12,15 @@ export type ComputerCollectionDocument =
   JsonApiCollectionDocument<ComputerResource>;
 export type ComputerResourceDocument =
   JsonApiResourceDocument<ComputerResource>;
+
+export interface ComputerCreateRequest {
+  label: string;
+  hostname: string;
+  transport_type: string;
+  scheduler_type: string;
+  description?: string;
+  metadata?: Record<string, JsonValue>;
+}
 
 export interface ComputersClient {
   schema(
@@ -33,4 +42,8 @@ export interface ComputersClient {
     include?: string[],
     requestOptions?: RequestOptions,
   ): Promise<JsonApiResourceDocument>;
+  create(
+    request: ComputerCreateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerResourceDocument>;
 }
