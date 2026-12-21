@@ -1,3 +1,4 @@
+import type { CodesClient } from "./codes";
 import type { ComputersClient } from "./computers";
 import type { DaemonClient } from "./daemon";
 import type { GroupsClient } from "./groups";
@@ -10,6 +11,7 @@ import type { ServerClient } from "./server";
 import type { UsersClient } from "./users";
 
 export interface AiidaRestClient {
+  readonly codes: CodesClient;
   readonly computers: ComputersClient;
   readonly daemon: DaemonClient;
   readonly groups: GroupsClient;

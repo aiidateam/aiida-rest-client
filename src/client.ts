@@ -1,3 +1,4 @@
+import { CodesClientImpl } from "./codes";
 import { ComputersClientImpl } from "./computers";
 import { DaemonClientImpl } from "./daemon";
 import { GroupsClientImpl } from "./groups";
@@ -12,6 +13,7 @@ import { UsersClientImpl } from "./users";
 import type { ClientConfig, DaemonClient } from "./types";
 import type {
   AiidaRestClient,
+  CodesClient,
   ComputersClient,
   GroupsClient,
   NodesClient,
@@ -24,6 +26,7 @@ import type {
 } from "./types";
 
 class AiidaRestClientImpl implements AiidaRestClient {
+  readonly codes: CodesClient;
   readonly computers: ComputersClient;
   readonly daemon: DaemonClient;
   readonly groups: GroupsClient;
@@ -61,6 +64,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
         })
       : { requestJson: missingProfile, requestBlob: missingProfile };
 
+    this.codes = new CodesClientImpl(http);
     this.computers = new ComputersClientImpl(http);
     this.daemon = new DaemonClientImpl(http);
     this.groups = new GroupsClientImpl(http);

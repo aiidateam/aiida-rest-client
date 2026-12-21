@@ -1,4 +1,5 @@
 export type * from "./client";
+export type * from "./codes";
 export type * from "./config";
 export type * from "./computers";
 export type * from "./daemon";

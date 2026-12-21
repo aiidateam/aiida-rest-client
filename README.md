@@ -76,6 +76,16 @@ const nodes = await client.nodes.list(
 - `client.daemon.increase()`
 - `client.daemon.decrease()`
 
+### Codes
+
+- `client.codes.test(identifier, requestOptions)`
+
+`test` calls `POST /codes/{identifier}/test` to check an InstalledCode's
+absolute executable path without running the program. Inspect the returned
+status: relative paths are skipped, and network or remote-check failures are
+not successful tests. Use a request timeout longer than the server's diagnostic
+timeout.
+
 ### Nodes
 
 - `client.nodes.schema({ nodeType, which })`
@@ -128,10 +138,10 @@ its Computer to a User.
 - `client.computers.list(options, requestOptions)`
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
+- `client.computers.create(request, requestOptions)`
 - `client.computers.configuration(identifier, requestOptions)`
 - `client.computers.configure(computerUuid, options, requestOptions)`
 - `client.computers.test(identifier, requestOptions)`
-- `client.computers.create(request, requestOptions)`
 
 Computer testing runs remote commands and may create a work directory and
 temporary files. Use a request timeout longer than the server's diagnostic
