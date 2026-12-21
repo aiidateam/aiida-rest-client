@@ -360,6 +360,31 @@ describe("AiidaRestClient nodes", () => {
     );
   });
 
+  test("sends the Computer primary key when creating an InstalledCode", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ data: { id: "code-uuid", type: "nodes" } }), {
+        status: 200,
+        headers: { "content-type": "application/vnd.api+json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    const request = {
+      node_type: "data.core.code.installed.InstalledCode.",
+      label: "pw",
+      computer: 42,
+      attributes: { filepath_executable: "/opt/qe/bin/pw.x", input_plugin: "quantumespresso.pw" },
+    };
+    await client.nodes.create(request);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes",
+      expect.objectContaining({ method: "POST", body: JSON.stringify(request) }),
+    );
+  });
+
   test("uploads files through the multipart file-upload endpoint", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(

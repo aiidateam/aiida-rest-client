@@ -100,6 +100,9 @@ const nodes = await client.nodes.list(
 
 Node identifiers are UUIDs.
 
+For node types associated with a Computer, such as `InstalledCode`,
+`create` accepts the Computer's integer primary key in `request.computer`.
+
 Repository-content and node-download methods return a browser `Blob`; the
 remaining methods follow the response shapes of the AiiDA REST API nodes
 read router.

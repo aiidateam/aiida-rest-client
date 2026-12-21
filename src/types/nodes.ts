@@ -127,6 +127,8 @@ export interface NodeCreateRequest {
   node_type: string;
   label?: string;
   description?: string;
+  /** Computer primary key for node types that require one, such as InstalledCode. */
+  computer?: number;
   attributes: Record<string, JsonValue>;
 }
 
