@@ -66,6 +66,11 @@ const nodes = await client.nodes.list(
 
 ## Available methods
 
+### Entry points
+
+- `client.entryPoints.calculations(requestOptions)` lists registered
+  `aiida.calculations` names. Registration does not guarantee a plugin loads.
+
 ### Daemon
 
 - `client.daemon.status()`

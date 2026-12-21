@@ -1,6 +1,7 @@
 import type { CodesClient } from "./codes";
 import type { ComputersClient } from "./computers";
 import type { DaemonClient } from "./daemon";
+import type { EntryPointsClient } from "./entry-points";
 import type { GroupsClient } from "./groups";
 import type { NodesClient } from "./nodes";
 import type { ProcessesClient } from "./processes";
@@ -14,6 +15,7 @@ export interface AiidaRestClient {
   readonly codes: CodesClient;
   readonly computers: ComputersClient;
   readonly daemon: DaemonClient;
+  readonly entryPoints: EntryPointsClient;
   readonly groups: GroupsClient;
   readonly nodes: NodesClient;
   readonly processes: ProcessesClient;

@@ -4,6 +4,7 @@ export type * from "./config";
 export type * from "./computers";
 export type * from "./daemon";
 export type * from "./entities";
+export type * from "./entry-points";
 export type * from "./groups";
 export type * from "./http";
 export type * from "./jsonapi";

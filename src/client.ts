@@ -1,6 +1,7 @@
 import { CodesClientImpl } from "./codes";
 import { ComputersClientImpl } from "./computers";
 import { DaemonClientImpl } from "./daemon";
+import { EntryPointsClientImpl } from "./entry-points";
 import { GroupsClientImpl } from "./groups";
 import { HttpClient } from "./http";
 import { NodesClientImpl } from "./nodes";
@@ -15,6 +16,7 @@ import type {
   AiidaRestClient,
   CodesClient,
   ComputersClient,
+  EntryPointsClient,
   GroupsClient,
   NodesClient,
   ProcessesClient,
@@ -29,6 +31,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
   readonly codes: CodesClient;
   readonly computers: ComputersClient;
   readonly daemon: DaemonClient;
+  readonly entryPoints: EntryPointsClient;
   readonly groups: GroupsClient;
   readonly nodes: NodesClient;
   readonly processes: ProcessesClient;
@@ -67,6 +70,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
     this.codes = new CodesClientImpl(http);
     this.computers = new ComputersClientImpl(http);
     this.daemon = new DaemonClientImpl(http);
+    this.entryPoints = new EntryPointsClientImpl(http);
     this.groups = new GroupsClientImpl(http);
     this.nodes = new NodesClientImpl(http);
     this.plugins = new PluginsClientImpl(http);
