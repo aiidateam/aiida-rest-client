@@ -130,7 +130,14 @@ its Computer to a User.
 - `client.computers.metadata(identifier, include, requestOptions)`
 - `client.computers.configuration(identifier, requestOptions)`
 - `client.computers.configure(computerUuid, options, requestOptions)`
+- `client.computers.test(identifier, requestOptions)`
 - `client.computers.create(request, requestOptions)`
+
+Computer testing runs remote commands and may create a work directory and
+temporary files. Use a request timeout longer than the server's diagnostic
+timeout (for example, `{ timeout: 75_000 }` for a 60-second server timeout).
+Inspect each check and the cleanup state; a successful HTTP response does not
+mean every check passed.
 
 `configuration` reports whether a Computer is configured for the profile's
 default user and, if so, whether it is enabled. It never returns authentication

@@ -180,4 +180,36 @@ describe("AiidaRestClient computers", () => {
       }),
     );
   });
+
+  test("runs Computer diagnostics using the configured profile", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            type: "computer-test",
+            id: "computer-uuid",
+            attributes: {
+              status: "completed",
+              checks: [{ name: "scheduler", status: "failed" }],
+              cleanup: "complete",
+            },
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/vnd.api+json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+
+    await expect(client.computers.test("computer-uuid", { timeout: 75_000 })).resolves.toMatchObject({
+      data: { attributes: { checks: [{ name: "scheduler", status: "failed" }] } },
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/test",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
 });

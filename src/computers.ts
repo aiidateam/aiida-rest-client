@@ -7,6 +7,7 @@ import type {
   ComputerConfigureRequestOptions,
   ComputerCreateRequest,
   ComputerResourceDocument,
+  ComputerTestDocument,
   ComputersClient,
 } from "./types/computers";
 import type { EntitySchemaOptions } from "./types/entities";
@@ -125,6 +126,17 @@ export class ComputersClientImpl implements ComputersClient {
         }),
       },
       httpOptions,
+    );
+  }
+
+  test(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerTestDocument> {
+    return this.http.requestJson(
+      `${resourcePath("computers", identifier)}/test`,
+      { method: "POST" },
+      requestOptions,
     );
   }
 }

@@ -20,6 +20,22 @@ export type ComputerConfigurationDocument = JsonApiResourceDocument<
   JsonApiResource<ComputerConfigurationAttributes>
 >;
 
+export type ComputerTestCheck = {
+  name: "connection" | "shell" | "scheduler" | "username" | "workdir" | "cleanup";
+  status: "passed" | "failed" | "skipped";
+  detail?: string;
+};
+
+export type ComputerTestAttributes = {
+  status: "completed" | "timed_out";
+  checks: ComputerTestCheck[];
+  cleanup: "not_needed" | "complete" | "failed" | "unknown";
+};
+
+export type ComputerTestDocument = JsonApiResourceDocument<
+  JsonApiResource<ComputerTestAttributes>
+>;
+
 /** Supported options for core.local and core.ssh; omitted options are unchanged. */
 export interface ComputerConfigurationOptions {
   username?: string;
@@ -89,4 +105,9 @@ export interface ComputersClient {
     options: ComputerConfigurationOptions,
     requestOptions?: ComputerConfigureRequestOptions,
   ): Promise<ComputerConfigurationDocument>;
+  /** Executes diagnostics and may create a remote work directory and temporary files. */
+  test(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerTestDocument>;
 }
