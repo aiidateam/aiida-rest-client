@@ -3,7 +3,14 @@ import type { RequestOptions } from "./types/config";
 import type { EntitySchemaOptions } from "./types/entities";
 import type {
   GroupCollectionDocument,
+  GroupAddNodesDocument,
+  GroupCreateRequest,
+  GroupMoveNodesDocument,
+  GroupMoveNodesRequest,
+  GroupNodeSelection,
+  GroupRemoveNodesDocument,
   GroupResourceDocument,
+  GroupUpdateRequest,
   GroupsClient,
 } from "./types/groups";
 import type { UserResource } from "./types/users";
@@ -99,6 +106,112 @@ export class GroupsClientImpl implements GroupsClient {
     return this.http.requestJson(
       `${resourcePath("groups", identifier)}/extras${includeQuery(include)}`,
       { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  addNodes(
+    identifier: NodeIdentifier,
+    nodes: NodeIdentifier[],
+    requestOptions?: RequestOptions,
+  ): Promise<GroupAddNodesDocument> {
+    return this.http.requestJson(
+      `${resourcePath("groups", identifier)}/nodes/add`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nodes }),
+      },
+      requestOptions,
+    );
+  }
+
+  removeNodes(
+    identifier: NodeIdentifier,
+    selection: GroupNodeSelection,
+    requestOptions?: RequestOptions,
+  ): Promise<GroupRemoveNodesDocument> {
+    return this.http.requestJson(
+      `${resourcePath("groups", identifier)}/nodes/remove`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(selection),
+      },
+      requestOptions,
+    );
+  }
+
+  moveNodes(
+    identifier: NodeIdentifier,
+    request: GroupMoveNodesRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<GroupMoveNodesDocument> {
+    return this.http.requestJson(
+      `${resourcePath("groups", identifier)}/nodes/move`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  copy(
+    identifier: NodeIdentifier,
+    label: string,
+    requestOptions?: RequestOptions,
+  ): Promise<GroupResourceDocument> {
+    return this.http.requestJson(
+      `${resourcePath("groups", identifier)}/copy`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label }),
+      },
+      requestOptions,
+    );
+  }
+
+  create(
+    request: GroupCreateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<GroupResourceDocument> {
+    return this.http.requestJson(
+      "/groups",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  update(
+    identifier: NodeIdentifier,
+    request: GroupUpdateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<GroupResourceDocument> {
+    return this.http.requestJson(
+      resourcePath("groups", identifier),
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  delete(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<void> {
+    return this.http.requestJson(
+      resourcePath("groups", identifier),
+      { method: "DELETE" },
       requestOptions,
     );
   }

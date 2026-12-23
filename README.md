@@ -228,8 +228,20 @@ parameters are not returned.
 - `client.groups.user(identifier)`
 - `client.groups.nodes(identifier, options, requestOptions)`
 - `client.groups.extras(identifier, include, requestOptions)`
+- `client.groups.addNodes(identifier, nodes, requestOptions)`
+- `client.groups.removeNodes(identifier, selection, requestOptions)`
+- `client.groups.moveNodes(identifier, request, requestOptions)`
+- `client.groups.copy(identifier, label, requestOptions)`
+- `client.groups.create(request, requestOptions)`
+- `client.groups.update(identifier, request, requestOptions)`
+- `client.groups.delete(identifier, requestOptions)`
 
-Group identifiers are UUIDs.
+Group and node identifiers accept UUIDs or integer PKs. To remove or move,
+select either `{ nodes: [...] }` or `{ all_nodes: true }`; moves also require
+`target`. Membership results report affected and skipped node UUIDs in
+`meta`. Copy merges membership into an existing destination or creates one;
+it does not copy description or extras. Updates merge extras, and deleting a
+group does not delete its nodes.
 
 ### Server
 
