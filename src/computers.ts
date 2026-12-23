@@ -21,13 +21,16 @@ import {
 } from "./query";
 
 export class ComputersClientImpl implements ComputersClient {
-  constructor(private readonly http: AiidaHttpClient) {}
+  constructor(
+    private readonly http: AiidaHttpClient,
+    private readonly metadataHttp: AiidaHttpClient,
+  ) {}
 
   schema(
     options: EntitySchemaOptions = {},
     requestOptions?: RequestOptions,
   ): Promise<Record<string, unknown>> {
-    return this.http.requestJson(
+    return this.metadataHttp.requestJson(
       schemaPath("computers", options),
       { method: "GET" },
       requestOptions,
@@ -35,8 +38,8 @@ export class ComputersClientImpl implements ComputersClient {
   }
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
-    return this.http.requestJson(
-      "/computers/projections",
+    return this.metadataHttp.requestJson(
+      "/projections/computers",
       { method: "GET" },
       requestOptions,
     );

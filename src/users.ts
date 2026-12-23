@@ -15,13 +15,16 @@ import {
 } from "./query";
 
 export class UsersClientImpl implements UsersClient {
-  constructor(private readonly http: AiidaHttpClient) {}
+  constructor(
+    private readonly http: AiidaHttpClient,
+    private readonly metadataHttp: AiidaHttpClient,
+  ) {}
 
   schema(
     options: EntitySchemaOptions = {},
     requestOptions?: RequestOptions,
   ): Promise<Record<string, unknown>> {
-    return this.http.requestJson(
+    return this.metadataHttp.requestJson(
       schemaPath("users", options),
       { method: "GET" },
       requestOptions,
@@ -29,8 +32,8 @@ export class UsersClientImpl implements UsersClient {
   }
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
-    return this.http.requestJson(
-      "/users/projections",
+    return this.metadataHttp.requestJson(
+      "/projections/users",
       { method: "GET" },
       requestOptions,
     );

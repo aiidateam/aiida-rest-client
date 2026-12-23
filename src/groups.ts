@@ -21,13 +21,16 @@ import {
 } from "./query";
 
 export class GroupsClientImpl implements GroupsClient {
-  constructor(private readonly http: AiidaHttpClient) {}
+  constructor(
+    private readonly http: AiidaHttpClient,
+    private readonly metadataHttp: AiidaHttpClient,
+  ) {}
 
   schema(
     options: EntitySchemaOptions = {},
     requestOptions?: RequestOptions,
   ): Promise<Record<string, unknown>> {
-    return this.http.requestJson(
+    return this.metadataHttp.requestJson(
       schemaPath("groups", options),
       { method: "GET" },
       requestOptions,
@@ -35,8 +38,8 @@ export class GroupsClientImpl implements GroupsClient {
   }
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
-    return this.http.requestJson(
-      "/groups/projections",
+    return this.metadataHttp.requestJson(
+      "/projections/groups",
       { method: "GET" },
       requestOptions,
     );

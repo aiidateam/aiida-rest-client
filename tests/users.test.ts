@@ -13,9 +13,9 @@ describe("AiidaRestClient users", () => {
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const url = new URL(input);
       requestUrls.push(`${url.pathname}${url.search}`);
-      const payload = url.pathname.endsWith("/schema")
+      const payload = url.pathname.startsWith("/v0/schemas/")
         ? { properties: {} }
-        : url.pathname.endsWith("/projections")
+        : url.pathname.startsWith("/v0/projections/")
           ? ["email"]
           : { data: [] };
       return new Response(JSON.stringify(payload), {
@@ -36,8 +36,8 @@ describe("AiidaRestClient users", () => {
     await client.users.get(4, ["groups"]);
 
     expect(requestUrls).toEqual([
-      "/v0/profiles/12345678123442348234123456789abc/users/schema",
-      "/v0/profiles/12345678123442348234123456789abc/users/projections",
+      "/v0/schemas/users",
+      "/v0/projections/users",
       "/v0/profiles/12345678123442348234123456789abc/users/default",
       "/v0/profiles/12345678123442348234123456789abc/users?page%5Blimit%5D=3",
       "/v0/profiles/12345678123442348234123456789abc/users/4?include=groups",

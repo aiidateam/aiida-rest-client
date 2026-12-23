@@ -44,8 +44,10 @@ const workers = await client.daemon.workers();
 Runtime values are exported from `aiida-rest-client`; public TypeScript types
 are exported from `aiida-rest-client/types`.
 `apiPrefix` identifies the global versioned API; `profileUuid` selects the
-profile for all profile-dependent methods. Server and profile discovery methods
-remain global. Profile-dependent methods reject locally when no UUID is set.
+profile for all profile-dependent methods. Server and profile discovery,
+calculation entry points, schemas, projections, node types, and node download
+formats remain global and work without a profile UUID. Profile-dependent
+methods reject locally when no UUID is set.
 Keep the selected UUID stable for the lifetime of an application session.
 
 Every endpoint accepts an optional `RequestOptions` object as its last
@@ -69,7 +71,8 @@ const nodes = await client.nodes.list(
 ### Entry points
 
 - `client.entryPoints.calculations(requestOptions)` lists registered
-  `aiida.calculations` names. Registration does not guarantee a plugin loads.
+  `aiida.calculations` names at `/v0/entry-points/calculations`. Registration
+  does not guarantee a plugin loads.
 
 ### Daemon
 
@@ -114,6 +117,9 @@ timeout.
 - `client.nodes.update(identifier, request)`
 
 Node identifiers are UUIDs.
+
+Node type entries link to their global schema and projections; they do not
+include a profile-specific nodes link.
 
 For node types associated with a Computer, such as `InstalledCode`,
 `create` accepts the Computer's integer primary key in `request.computer`.

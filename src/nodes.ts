@@ -33,7 +33,10 @@ import {
 } from "./query";
 
 export class NodesClientImpl implements NodesClient {
-  constructor(private readonly http: AiidaHttpClient) {}
+  constructor(
+    private readonly http: AiidaHttpClient,
+    private readonly metadataHttp: AiidaHttpClient,
+  ) {}
 
   schema(
     options: NodeSchemaOptions = {},
@@ -43,8 +46,8 @@ export class NodesClientImpl implements NodesClient {
     if (options.nodeType) params.set("type", options.nodeType);
     if (options.which) params.set("which", options.which);
     const query = params.toString();
-    return this.http.requestJson(
-      `/nodes/schema${query ? `?${query}` : ""}`,
+    return this.metadataHttp.requestJson(
+      `/schemas/nodes${query ? `?${query}` : ""}`,
       { method: "GET" },
       requestOptions,
     );
@@ -57,8 +60,8 @@ export class NodesClientImpl implements NodesClient {
     const params = new URLSearchParams();
     if (nodeType) params.set("type", nodeType);
     const query = params.toString();
-    return this.http.requestJson(
-      `/nodes/projections${query ? `?${query}` : ""}`,
+    return this.metadataHttp.requestJson(
+      `/projections/nodes${query ? `?${query}` : ""}`,
       { method: "GET" },
       requestOptions,
     );
@@ -81,16 +84,16 @@ export class NodesClientImpl implements NodesClient {
   downloadFormats(
     requestOptions?: RequestOptions,
   ): Promise<NodeDownloadFormats> {
-    return this.http.requestJson(
-      "/nodes/download_formats",
+    return this.metadataHttp.requestJson(
+      "/node-download-formats",
       { method: "GET" },
       requestOptions,
     );
   }
 
   types(requestOptions?: RequestOptions): Promise<NodeType[]> {
-    return this.http.requestJson(
-      "/nodes/types",
+    return this.metadataHttp.requestJson(
+      "/node-types",
       { method: "GET" },
       requestOptions,
     );

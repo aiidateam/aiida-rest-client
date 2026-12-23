@@ -13,9 +13,9 @@ describe("AiidaRestClient computers", () => {
     const fetchMock = vi.fn().mockImplementation((input: string) => {
       const url = new URL(input);
       requestUrls.push(`${url.pathname}${url.search}`);
-      const payload = url.pathname.endsWith("/schema")
+      const payload = url.pathname.startsWith("/v0/schemas/")
         ? { properties: {} }
-        : url.pathname.endsWith("/projections")
+        : url.pathname.startsWith("/v0/projections/")
           ? ["label"]
           : { data: [] };
       return new Response(JSON.stringify(payload), {
@@ -38,9 +38,9 @@ describe("AiidaRestClient computers", () => {
     await client.computers.metadata("computer-uuid", ["parent"]);
 
     expect(requestUrls).toEqual([
-      "/v0/profiles/12345678123442348234123456789abc/computers/schema",
-      "/v0/profiles/12345678123442348234123456789abc/computers/schema?which=write",
-      "/v0/profiles/12345678123442348234123456789abc/computers/projections",
+      "/v0/schemas/computers",
+      "/v0/schemas/computers?which=write",
+      "/v0/projections/computers",
       "/v0/profiles/12345678123442348234123456789abc/computers?page%5Blimit%5D=2",
       "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid?include=user",
       "/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/metadata?include=parent",

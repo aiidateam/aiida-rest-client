@@ -68,17 +68,17 @@ class AiidaRestClientImpl implements AiidaRestClient {
       : { requestJson: missingProfile, requestBlob: missingProfile };
 
     this.codes = new CodesClientImpl(http);
-    this.computers = new ComputersClientImpl(http);
+    this.computers = new ComputersClientImpl(http, globalHttp);
     this.daemon = new DaemonClientImpl(http);
-    this.entryPoints = new EntryPointsClientImpl(http);
-    this.groups = new GroupsClientImpl(http);
-    this.nodes = new NodesClientImpl(http);
+    this.entryPoints = new EntryPointsClientImpl(globalHttp);
+    this.groups = new GroupsClientImpl(http, globalHttp);
+    this.nodes = new NodesClientImpl(http, globalHttp);
     this.plugins = new PluginsClientImpl(http);
     this.profiles = new ProfilesClientImpl(globalHttp);
     this.processes = new ProcessesClientImpl(http);
     this.queryBuilder = new QueryBuilderClientImpl(http);
     this.server = new ServerClientImpl(globalHttp);
-    this.users = new UsersClientImpl(http);
+    this.users = new UsersClientImpl(http, globalHttp);
   }
 }
 

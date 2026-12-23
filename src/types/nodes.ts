@@ -96,7 +96,6 @@ export interface NodeStatistics {
 export interface NodeType {
   label: string;
   node_type: string;
-  nodes: string;
   projections: string;
   node_schema: string;
 }

@@ -8,7 +8,7 @@ describe("AiidaRestClient server", () => {
     vi.unstubAllGlobals();
   });
 
-  test("reads calculation entry points within the selected profile", async () => {
+  test("reads calculation entry points globally", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -35,7 +35,7 @@ describe("AiidaRestClient server", () => {
     });
     expect(result.data[0].attributes?.name).toBe("quantumespresso.pw");
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.org/v0/profiles/12345678123442348234123456789abc/entry-points/calculations",
+      "https://api.example.org/v0/entry-points/calculations",
       expect.objectContaining({ method: "GET", signal: expect.any(AbortSignal) }),
     );
   });
