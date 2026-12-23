@@ -1,5 +1,5 @@
-import type { CollectionQueryOptions, NodeIdentifier } from "./types/nodes";
-import type { EntitySchemaOptions } from "./types/entities";
+import type { CollectionQueryOptions, NodeIdentifier } from "./types/nodes.js";
+import type { EntitySchemaOptions } from "./types/entities.js";
 
 function filterValue(value: unknown): string {
   return JSON.stringify(value) ?? "null";

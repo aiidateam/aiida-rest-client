@@ -1,6 +1,6 @@
 import { expectTypeOf, test } from "vitest";
 
-import type { ServerClient } from "../src/types";
+import type { ServerClient } from "../src/types/index.js";
 
 test("server info exposes the API profile and read-only state", () => {
   type Info = Awaited<ReturnType<ServerClient["info"]>>;

@@ -1,5 +1,5 @@
-import type { RequestOptions } from "./config";
-import type { JsonApiCollectionDocument, JsonApiResource } from "./jsonapi";
+import type { RequestOptions } from "./config.js";
+import type { JsonApiCollectionDocument, JsonApiResource } from "./jsonapi.js";
 
 export type CalculationEntryPointsDocument = JsonApiCollectionDocument<
   JsonApiResource<{ name: string }>

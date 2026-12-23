@@ -1,15 +1,15 @@
-import type { RequestOptions } from "./config";
-import type { EntitySchemaOptions } from "./entities";
+import type { RequestOptions } from "./config.js";
+import type { EntitySchemaOptions } from "./entities.js";
 import type {
   JsonApiCollectionDocument,
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
+} from "./jsonapi.js";
 import type {
   CollectionQueryOptions,
   NodeIdentifier,
   NodeResourceDocument,
-} from "./nodes";
+} from "./nodes.js";
 
 export interface CommentAttributes extends Record<string, unknown> {
   pk?: number;

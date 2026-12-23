@@ -1,9 +1,9 @@
-import type { RequestOptions } from "./config";
+import type { RequestOptions } from "./config.js";
 import type {
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
-import type { JsonValue } from "./nodes";
+} from "./jsonapi.js";
+import type { JsonValue } from "./nodes.js";
 
 export interface QueryBuilderPathItem {
   entity_type: string | string[];

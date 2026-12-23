@@ -1,6 +1,6 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
-import type { ServerClient, ServerEndpoints, ServerInfo } from "./types/server";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
+import type { ServerClient, ServerEndpoints, ServerInfo } from "./types/server.js";
 
 export class ServerClientImpl implements ServerClient {
   constructor(private readonly http: AiidaHttpClient) {}

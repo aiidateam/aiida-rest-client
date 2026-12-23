@@ -1,6 +1,6 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
-import type { EntitySchemaOptions } from "./types/entities";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
+import type { EntitySchemaOptions } from "./types/entities.js";
 import type {
   GroupCollectionDocument,
   GroupAddNodesDocument,
@@ -12,20 +12,20 @@ import type {
   GroupResourceDocument,
   GroupUpdateRequest,
   GroupsClient,
-} from "./types/groups";
-import type { UserResource } from "./types/users";
-import type { JsonApiResourceDocument } from "./types/jsonapi";
+} from "./types/groups.js";
+import type { UserResource } from "./types/users.js";
+import type { JsonApiResourceDocument } from "./types/jsonapi.js";
 import type {
   NodeCollectionDocument,
   NodeIdentifier,
   NodeListOptions,
-} from "./types/nodes";
+} from "./types/nodes.js";
 import {
   collectionPath,
   includeQuery,
   resourcePath,
   schemaPath,
-} from "./query";
+} from "./query.js";
 
 export class GroupsClientImpl implements GroupsClient {
   constructor(

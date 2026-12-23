@@ -1,19 +1,19 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
-import type { EntitySchemaOptions } from "./types/entities";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
+import type { EntitySchemaOptions } from "./types/entities.js";
 import type {
   CommentCollectionDocument,
   CommentCreateRequest,
   CommentResourceDocument,
   CommentUpdateRequest,
   CommentsClient,
-} from "./types/comments";
+} from "./types/comments.js";
 import type {
   CollectionQueryOptions,
   NodeIdentifier,
   NodeResourceDocument,
-} from "./types/nodes";
-import { collectionPath, includeQuery, resourcePath, schemaPath } from "./query";
+} from "./types/nodes.js";
+import { collectionPath, includeQuery, resourcePath, schemaPath } from "./query.js";
 
 export class CommentsClientImpl implements CommentsClient {
   constructor(

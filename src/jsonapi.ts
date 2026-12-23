@@ -1,4 +1,4 @@
-import type { JsonApiDocument } from "./types/jsonapi";
+import type { JsonApiDocument } from "./types/jsonapi.js";
 
 export class JsonApiError extends Error {
   readonly statusCode: number;

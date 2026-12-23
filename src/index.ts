@@ -1,2 +1,2 @@
-export { createAiidaRestClient } from "./client";
-export { JsonApiError } from "./jsonapi";
+export { createAiidaRestClient } from "./client.js";
+export { JsonApiError } from "./jsonapi.js";

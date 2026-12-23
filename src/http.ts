@@ -1,10 +1,10 @@
-import { JsonApiError } from "./jsonapi";
+import { JsonApiError } from "./jsonapi.js";
 import type {
   AiidaHttpClient,
   ClientConfig,
   JsonApiDocument,
   RequestOptions,
-} from "./types";
+} from "./types/index.js";
 
 interface RequestAbort {
   signal: AbortSignal;

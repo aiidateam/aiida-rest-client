@@ -1,4 +1,4 @@
-import type { RequestOptions } from "./config";
+import type { RequestOptions } from "./config.js";
 
 export interface ServerInfo {
   api_major_version: string;

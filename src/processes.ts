@@ -2,14 +2,14 @@ import type {
   JsonApiCollectionDocument,
   JsonApiResourceDocument,
   AiidaHttpClient,
-} from "./types";
+} from "./types/index.js";
 import type {
   CollectionQueryOptions,
   NodeIdentifier,
   NodeLinkResource,
   NodeResource,
-} from "./types/nodes";
-import type { RequestOptions } from "./types/config";
+} from "./types/nodes.js";
+import type { RequestOptions } from "./types/config.js";
 import type {
   CalcJobOutputOptions,
   CalcJobOutputResource,
@@ -18,8 +18,8 @@ import type {
   ProcessStatusResource,
   ProcessSubmission,
   ProcessesClient,
-} from "./types/processes";
-import { collectionPath, resourcePath } from "./query";
+} from "./types/processes.js";
+import { collectionPath, resourcePath } from "./query.js";
 
 export class ProcessesClientImpl implements ProcessesClient {
   constructor(private readonly http: AiidaHttpClient) {}

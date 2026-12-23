@@ -1,7 +1,7 @@
 import type {
   JsonApiCollectionDocument,
   JsonApiResourceDocument,
-} from "./types";
+} from "./types/index.js";
 
 import type {
   NodeAttributesResource,
@@ -24,17 +24,17 @@ import type {
   NodeType,
   JsonValue,
   NodesClient,
-} from "./types/nodes";
+} from "./types/nodes.js";
 
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
-import type { CommentCollectionDocument } from "./types/comments";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
+import type { CommentCollectionDocument } from "./types/comments.js";
 import {
   collectionPath,
   collectionQuery,
   includeQuery,
   resourcePath,
-} from "./query";
+} from "./query.js";
 
 export class NodesClientImpl implements NodesClient {
   constructor(

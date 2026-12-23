@@ -1,4 +1,4 @@
-import type { GroupsClient } from "../src/types";
+import type { GroupsClient } from "../src/types/index.js";
 
 declare const groups: GroupsClient;
 

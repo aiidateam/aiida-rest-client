@@ -2,10 +2,10 @@ import type {
   JsonApiCollectionDocument,
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
+} from "./jsonapi.js";
 
-import type { RequestOptions } from "./config";
-import type { CommentCollectionDocument } from "./comments";
+import type { RequestOptions } from "./config.js";
+import type { CommentCollectionDocument } from "./comments.js";
 
 export type JsonValue =
   | string

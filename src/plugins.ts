@@ -1,9 +1,9 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
 import type {
   PluginQueryValue,
   PluginsClient,
-} from "./types/plugins";
+} from "./types/plugins.js";
 
 const PLUGIN_NAME_PATTERN = /^[A-Za-z0-9_-]+$/;
 

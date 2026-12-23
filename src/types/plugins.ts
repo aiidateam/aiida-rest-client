@@ -1,4 +1,4 @@
-import type { RequestOptions } from "./config";
+import type { RequestOptions } from "./config.js";
 
 export type PluginQueryValue = string | number | boolean;
 

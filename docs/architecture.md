@@ -32,6 +32,8 @@ aiida-restapi JSON:API endpoints
 
 Public runtime exports are exposed from the package root; TypeScript contracts
 are available from the `aiida-rest-client/types` subpath.
+Relative module specifiers use emitted `.js` paths so both runtime exports and
+declarations resolve in native Node ESM as well as bundlers.
 
 ## Invariants
 

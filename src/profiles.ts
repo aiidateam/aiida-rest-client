@@ -1,5 +1,5 @@
-import type { AiidaHttpClient, ProfilesClient, RequestOptions } from "./types";
-import type { ProfileCollectionDocument } from "./types/profiles";
+import type { AiidaHttpClient, ProfilesClient, RequestOptions } from "./types/index.js";
+import type { ProfileCollectionDocument } from "./types/profiles.js";
 
 export class ProfilesClientImpl implements ProfilesClient {
   constructor(private readonly http: AiidaHttpClient) {}

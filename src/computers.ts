@@ -1,5 +1,5 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
 import type {
   ComputerCollectionDocument,
   ComputerConfigurationDocument,
@@ -11,16 +11,16 @@ import type {
   ComputerTestDocument,
   ComputerUpdateRequest,
   ComputersClient,
-} from "./types/computers";
-import type { EntitySchemaOptions } from "./types/entities";
-import type { NodeIdentifier, NodeListOptions } from "./types/nodes";
-import type { JsonApiResourceDocument } from "./types/jsonapi";
+} from "./types/computers.js";
+import type { EntitySchemaOptions } from "./types/entities.js";
+import type { NodeIdentifier, NodeListOptions } from "./types/nodes.js";
+import type { JsonApiResourceDocument } from "./types/jsonapi.js";
 import {
   collectionPath,
   includeQuery,
   resourcePath,
   schemaPath,
-} from "./query";
+} from "./query.js";
 
 export class ComputersClientImpl implements ComputersClient {
   constructor(

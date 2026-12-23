@@ -2,10 +2,10 @@ import type {
   JsonApiCollectionDocument,
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
-import type { RequestOptions } from "./config";
-import type { CollectionQueryOptions, JsonValue, NodeIdentifier } from "./nodes";
-import type { EntitySchemaOptions } from "./entities";
+} from "./jsonapi.js";
+import type { RequestOptions } from "./config.js";
+import type { CollectionQueryOptions, JsonValue, NodeIdentifier } from "./nodes.js";
+import type { EntitySchemaOptions } from "./entities.js";
 
 export interface ComputerAttributes extends Record<string, unknown> {
   pk?: number;

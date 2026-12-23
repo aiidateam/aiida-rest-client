@@ -1,19 +1,19 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
-import type { EntitySchemaOptions } from "./types/entities";
-import type { NodeListOptions } from "./types/nodes";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
+import type { EntitySchemaOptions } from "./types/entities.js";
+import type { NodeListOptions } from "./types/nodes.js";
 import type {
   UserCollectionDocument,
   UserCreateRequest,
   UserResourceDocument,
   UsersClient,
-} from "./types/users";
+} from "./types/users.js";
 import {
   collectionPath,
   includeQuery,
   resourcePath,
   schemaPath,
-} from "./query";
+} from "./query.js";
 
 export class UsersClientImpl implements UsersClient {
   constructor(

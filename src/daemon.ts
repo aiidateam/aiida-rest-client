@@ -4,7 +4,7 @@ import type {
   DaemonWorkersByIdentifier,
   JsonHttpClient,
   RequestOptions,
-} from "./types";
+} from "./types/index.js";
 
 export class DaemonClientImpl implements DaemonClient {
   constructor(private readonly http: JsonHttpClient) {}

@@ -2,16 +2,16 @@ import type {
   JsonApiCollectionDocument,
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
-import type { RequestOptions } from "./config";
-import type { EntitySchemaOptions } from "./entities";
+} from "./jsonapi.js";
+import type { RequestOptions } from "./config.js";
+import type { EntitySchemaOptions } from "./entities.js";
 import type {
   CollectionQueryOptions,
   JsonValue,
   NodeIdentifier,
   NodeResource,
-} from "./nodes";
-import type { UserResource } from "./users";
+} from "./nodes.js";
+import type { UserResource } from "./users.js";
 
 export type GroupResource = JsonApiResource;
 export type GroupCollectionDocument = JsonApiCollectionDocument<GroupResource>;

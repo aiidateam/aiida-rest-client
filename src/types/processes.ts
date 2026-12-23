@@ -2,15 +2,15 @@ import type {
   JsonApiCollectionDocument,
   JsonApiResource,
   JsonApiResourceDocument,
-} from "./jsonapi";
+} from "./jsonapi.js";
 import type {
   CollectionQueryOptions,
   JsonValue,
   NodeIdentifier,
   NodeLinkResource,
   NodeResource,
-} from "./nodes";
-import type { RequestOptions } from "./config";
+} from "./nodes.js";
+import type { RequestOptions } from "./config.js";
 
 export type ProcessInputs = Record<string, JsonValue>;
 

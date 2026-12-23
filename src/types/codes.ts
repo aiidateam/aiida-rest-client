@@ -1,6 +1,6 @@
-import type { RequestOptions } from "./config";
-import type { JsonApiResource, JsonApiResourceDocument } from "./jsonapi";
-import type { NodeIdentifier } from "./nodes";
+import type { RequestOptions } from "./config.js";
+import type { JsonApiResource, JsonApiResourceDocument } from "./jsonapi.js";
+import type { NodeIdentifier } from "./nodes.js";
 
 export type InstalledCodeTestAttributes = {
   status: "passed" | "failed" | "skipped" | "timed_out";

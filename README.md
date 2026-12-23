@@ -43,6 +43,8 @@ const workers = await client.daemon.workers();
 
 Runtime values are exported from `aiida-rest-client`; public TypeScript types
 are exported from `aiida-rest-client/types`.
+The published ES modules work with Node's native ESM resolver and compatible
+bundlers.
 `apiPrefix` identifies the global versioned API; `profileUuid` selects the
 profile for all profile-dependent methods. Server and profile discovery,
 calculation entry points, schemas, projections, node types, and node download

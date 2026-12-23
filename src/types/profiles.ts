@@ -1,5 +1,5 @@
-import type { RequestOptions } from "./config";
-import type { JsonApiCollectionDocument, JsonApiResource } from "./jsonapi";
+import type { RequestOptions } from "./config.js";
+import type { JsonApiCollectionDocument, JsonApiResource } from "./jsonapi.js";
 
 export interface ProfileResource extends JsonApiResource<{ name: string }> {
   type: "profiles";

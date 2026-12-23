@@ -2,9 +2,9 @@ import type {
   QueryBuilderClient,
   QueryBuilderRequest,
   QueryBuilderResponse,
-} from "./types/querybuilder";
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
+} from "./types/querybuilder.js";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
 
 export class QueryBuilderClientImpl implements QueryBuilderClient {
   constructor(private readonly http: AiidaHttpClient) {}

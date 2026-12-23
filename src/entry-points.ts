@@ -1,9 +1,9 @@
-import type { AiidaHttpClient } from "./types";
-import type { RequestOptions } from "./types/config";
+import type { AiidaHttpClient } from "./types/index.js";
+import type { RequestOptions } from "./types/config.js";
 import type {
   CalculationEntryPointsDocument,
   EntryPointsClient,
-} from "./types/entry-points";
+} from "./types/entry-points.js";
 
 export class EntryPointsClientImpl implements EntryPointsClient {
   constructor(private readonly http: AiidaHttpClient) {}

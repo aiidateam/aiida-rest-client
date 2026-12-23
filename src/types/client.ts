@@ -1,16 +1,16 @@
-import type { CodesClient } from "./codes";
-import type { CommentsClient } from "./comments";
-import type { ComputersClient } from "./computers";
-import type { DaemonClient } from "./daemon";
-import type { EntryPointsClient } from "./entry-points";
-import type { GroupsClient } from "./groups";
-import type { NodesClient } from "./nodes";
-import type { ProcessesClient } from "./processes";
-import type { PluginsClient } from "./plugins";
-import type { ProfilesClient } from "./profiles";
-import type { QueryBuilderClient } from "./querybuilder";
-import type { ServerClient } from "./server";
-import type { UsersClient } from "./users";
+import type { CodesClient } from "./codes.js";
+import type { CommentsClient } from "./comments.js";
+import type { ComputersClient } from "./computers.js";
+import type { DaemonClient } from "./daemon.js";
+import type { EntryPointsClient } from "./entry-points.js";
+import type { GroupsClient } from "./groups.js";
+import type { NodesClient } from "./nodes.js";
+import type { ProcessesClient } from "./processes.js";
+import type { PluginsClient } from "./plugins.js";
+import type { ProfilesClient } from "./profiles.js";
+import type { QueryBuilderClient } from "./querybuilder.js";
+import type { ServerClient } from "./server.js";
+import type { UsersClient } from "./users.js";
 
 export interface AiidaRestClient {
   readonly codes: CodesClient;

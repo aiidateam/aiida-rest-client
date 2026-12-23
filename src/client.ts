@@ -1,18 +1,18 @@
-import { CodesClientImpl } from "./codes";
-import { CommentsClientImpl } from "./comments";
-import { ComputersClientImpl } from "./computers";
-import { DaemonClientImpl } from "./daemon";
-import { EntryPointsClientImpl } from "./entry-points";
-import { GroupsClientImpl } from "./groups";
-import { HttpClient } from "./http";
-import { NodesClientImpl } from "./nodes";
-import { PluginsClientImpl } from "./plugins";
-import { ProfilesClientImpl } from "./profiles";
-import { ProcessesClientImpl } from "./processes";
-import { QueryBuilderClientImpl } from "./querybuilder";
-import { ServerClientImpl } from "./server";
-import { UsersClientImpl } from "./users";
-import type { ClientConfig, DaemonClient } from "./types";
+import { CodesClientImpl } from "./codes.js";
+import { CommentsClientImpl } from "./comments.js";
+import { ComputersClientImpl } from "./computers.js";
+import { DaemonClientImpl } from "./daemon.js";
+import { EntryPointsClientImpl } from "./entry-points.js";
+import { GroupsClientImpl } from "./groups.js";
+import { HttpClient } from "./http.js";
+import { NodesClientImpl } from "./nodes.js";
+import { PluginsClientImpl } from "./plugins.js";
+import { ProfilesClientImpl } from "./profiles.js";
+import { ProcessesClientImpl } from "./processes.js";
+import { QueryBuilderClientImpl } from "./querybuilder.js";
+import { ServerClientImpl } from "./server.js";
+import { UsersClientImpl } from "./users.js";
+import type { ClientConfig, DaemonClient } from "./types/index.js";
 import type {
   AiidaRestClient,
   CodesClient,
@@ -27,7 +27,7 @@ import type {
   QueryBuilderClient,
   ServerClient,
   UsersClient,
-} from "./types";
+} from "./types/index.js";
 
 class AiidaRestClientImpl implements AiidaRestClient {
   readonly codes: CodesClient;
