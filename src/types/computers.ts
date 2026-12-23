@@ -7,7 +7,15 @@ import type { RequestOptions } from "./config";
 import type { CollectionQueryOptions, JsonValue, NodeIdentifier } from "./nodes";
 import type { EntitySchemaOptions } from "./entities";
 
-export type ComputerResource = JsonApiResource;
+export interface ComputerAttributes extends Record<string, unknown> {
+  pk?: number;
+  uuid?: string;
+  label?: string;
+  description?: string;
+  hostname?: string;
+}
+
+export type ComputerResource = JsonApiResource<ComputerAttributes>;
 export type ComputerCollectionDocument =
   JsonApiCollectionDocument<ComputerResource>;
 export type ComputerResourceDocument =
@@ -126,6 +134,7 @@ export interface ComputersClient {
     identifier: NodeIdentifier,
     requestOptions?: RequestOptions,
   ): Promise<ComputerConfigurationDocument>;
+  /** Configure using the Computer UUID, not its JSON:API resource ID (PK). */
   configure(
     computerUuid: string,
     options: ComputerConfigurationOptions,

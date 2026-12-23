@@ -228,8 +228,13 @@ Pass `{ expectedConfigured: false }` as the third argument to reject an update
 if configuration presence has changed. This is not an atomic or versioned
 concurrency check. The same argument also accepts ordinary request options.
 
-Computer identifiers are UUIDs. Creation uses the REST API's Computer write
-model and does not configure its transport for the user:
+Computer endpoints accept UUIDs or integer PKs. A Computer resource's
+`data.id` is its PK as a string; its UUID is in `data.attributes.uuid` when
+returned. Unlike the other methods, `configure` requires the UUID because the
+JSON:API configuration resource ID must match it.
+
+Creation uses the REST API's Computer write model and does not configure its
+transport for the user:
 
 ```ts
 const computer = await client.computers.create({

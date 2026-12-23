@@ -51,7 +51,11 @@ describe("AiidaRestClient computers", () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
-          data: { type: "computers", id: "123", attributes: { label: "local" } },
+          data: {
+            type: "computers",
+            id: "123",
+            attributes: { label: "local", uuid: "computer-uuid" },
+          },
         }),
         {
           status: 200,
@@ -71,9 +75,9 @@ describe("AiidaRestClient computers", () => {
       scheduler_type: "core.direct",
     };
 
-    await expect(client.computers.create(computer)).resolves.toMatchObject({
-      data: { id: "123", attributes: { label: "local" } },
-    });
+    const result = await client.computers.create(computer);
+    expect(result.data.id).toBe("123");
+    expect(result.data.attributes?.uuid).toBe("computer-uuid");
     expect(fetchMock).toHaveBeenCalledWith(
       "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers",
       expect.objectContaining({ method: "POST", body: JSON.stringify(computer) }),
