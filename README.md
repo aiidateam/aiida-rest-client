@@ -53,11 +53,13 @@ methods reject locally when no UUID is set.
 Keep the selected UUID stable for the lifetime of an application session.
 
 Every endpoint accepts an optional `RequestOptions` object as its last
-argument. It can override the client-level `timeout` (in milliseconds), set
-headers for that request, and provide an `AbortSignal` to cancel it. Client-level
-headers are defaults; per-request headers override them, while endpoint-required
-headers such as `Content-Type` take precedence. Timeout errors are reported as
-HTTP-style 408 `JsonApiError`s; caller cancellation propagates the abort error.
+argument. Client-level `timeout` (in milliseconds), headers, and `AbortSignal`
+are defaults. A per-request timeout or signal replaces the corresponding
+client-level value; per-request headers override client headers, while
+endpoint-required headers such as `Content-Type` take precedence. An aborted
+client-level signal remains aborted for future requests unless a per-request
+signal replaces it. Timeout errors are reported as HTTP-style 408
+`JsonApiError`s; caller cancellation propagates the abort reason.
 
 Endpoints that already take arguments keep those arguments first. For example:
 
@@ -65,6 +67,14 @@ Endpoints that already take arguments keep those arguments first. For example:
 const nodes = await client.nodes.list(
   { filters: { node_type: { eq: "data.core.structure.StructureData." } } },
   { timeout: 10_000 },
+);
+
+// Use undefined to skip an optional endpoint argument.
+const controller = new AbortController();
+const node = await client.nodes.get(
+  "123e4567-e89b-12d3-a456-426614174000",
+  undefined,
+  { signal: controller.signal },
 );
 ```
 
@@ -78,13 +88,13 @@ const nodes = await client.nodes.list(
 
 ### Daemon
 
-- `client.daemon.status()`
-- `client.daemon.workers()`
-- `client.daemon.start()`
-- `client.daemon.stop()`
-- `client.daemon.restart()`
-- `client.daemon.increase()`
-- `client.daemon.decrease()`
+- `client.daemon.status(requestOptions)`
+- `client.daemon.workers(requestOptions)`
+- `client.daemon.start(requestOptions)`
+- `client.daemon.stop(requestOptions)`
+- `client.daemon.restart(requestOptions)`
+- `client.daemon.increase(amount, requestOptions)`
+- `client.daemon.decrease(amount, requestOptions)`
 
 ### Codes
 
@@ -98,27 +108,27 @@ timeout.
 
 ### Nodes
 
-- `client.nodes.schema({ nodeType, which })`
-- `client.nodes.projections(nodeType)`
-- `client.nodes.statistics(user)`
-- `client.nodes.downloadFormats()`
-- `client.nodes.types()`
-- `client.nodes.list({ filters, sort, page: { limit, offset }, include })`
-- `client.nodes.get(identifier, include)`
-- `client.nodes.user(identifier)`
-- `client.nodes.computer(identifier)`
-- `client.nodes.groups(identifier, options)`
+- `client.nodes.schema({ nodeType, which }, requestOptions)`
+- `client.nodes.projections(nodeType, requestOptions)`
+- `client.nodes.statistics(user, requestOptions)`
+- `client.nodes.downloadFormats(requestOptions)`
+- `client.nodes.types(requestOptions)`
+- `client.nodes.list({ filters, sort, page: { limit, offset }, include }, requestOptions)`
+- `client.nodes.get(identifier, include, requestOptions)`
+- `client.nodes.user(identifier, requestOptions)`
+- `client.nodes.computer(identifier, requestOptions)`
+- `client.nodes.groups(identifier, options, requestOptions)`
 - `client.nodes.comments(identifier, options, requestOptions)`
-- `client.nodes.attributes(identifier, include)`
-- `client.nodes.extras(identifier, include)`
-- `client.nodes.links(identifier, direction, options)`
-- `client.nodes.repoMetadata(identifier, include)`
-- `client.nodes.repoContents(identifier, filename)`
-- `client.nodes.download(identifier, format, options)`
+- `client.nodes.attributes(identifier, include, requestOptions)`
+- `client.nodes.extras(identifier, include, requestOptions)`
+- `client.nodes.links(identifier, direction, options, requestOptions)`
+- `client.nodes.repoMetadata(identifier, include, requestOptions)`
+- `client.nodes.repoContents(identifier, filename, requestOptions)`
+- `client.nodes.download(identifier, format, options, requestOptions)`
 - `client.nodes.deletionPreview(identifier, request, requestOptions)`
-- `client.nodes.create(request)`
-- `client.nodes.fileUpload(request, files)`
-- `client.nodes.update(identifier, request)`
+- `client.nodes.create(request, requestOptions)`
+- `client.nodes.fileUpload(request, files, requestOptions)`
+- `client.nodes.update(identifier, request, requestOptions)`
 - `client.nodes.delete(identifier, confirmation, requestOptions)`
 
 Node identifiers accept UUIDs or integer PKs. Updates merge extras by key.
@@ -179,7 +189,7 @@ profile-scoped.
 
 ### QueryBuilder
 
-- `client.queryBuilder.execute(query, { full })`
+- `client.queryBuilder.execute(query, { full }, requestOptions)`
 
 `query` uses the JSON representation accepted by `POST /querybuilder`.
 AuthInfo path items use `orm_base: "authinfo"` and can join a Code through
@@ -187,8 +197,8 @@ its Computer to a User.
 
 ### Computers
 
-- `client.computers.schema({ which })`
-- `client.computers.projections()`
+- `client.computers.schema({ which }, requestOptions)`
+- `client.computers.projections(requestOptions)`
 - `client.computers.list(options, requestOptions)`
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
@@ -249,9 +259,9 @@ const computer = await client.computers.create({
 
 ### Users
 
-- `client.users.schema({ which })`
-- `client.users.projections()`
-- `client.users.default()`
+- `client.users.schema({ which }, requestOptions)`
+- `client.users.projections(requestOptions)`
+- `client.users.default(requestOptions)`
 - `client.users.list(options, requestOptions)`
 - `client.users.get(identifier, include, requestOptions)`
 - `client.users.create(request, requestOptions)`
@@ -266,11 +276,11 @@ parameters are not returned.
 
 ### Groups
 
-- `client.groups.schema({ which })`
-- `client.groups.projections()`
+- `client.groups.schema({ which }, requestOptions)`
+- `client.groups.projections(requestOptions)`
 - `client.groups.list(options, requestOptions)`
 - `client.groups.get(identifier, include, requestOptions)`
-- `client.groups.user(identifier)`
+- `client.groups.user(identifier, requestOptions)`
 - `client.groups.nodes(identifier, options, requestOptions)`
 - `client.groups.extras(identifier, include, requestOptions)`
 - `client.groups.addNodes(identifier, nodes, requestOptions)`
@@ -290,10 +300,10 @@ group does not delete its nodes.
 
 ### Server
 
-- `client.profiles.list()`
-- `client.server.info()`
-- `client.server.endpoints()`
-- `client.server.endpointsTable()`
+- `client.profiles.list(requestOptions)`
+- `client.server.info(requestOptions)`
+- `client.server.endpoints(requestOptions)`
+- `client.server.endpointsTable(requestOptions)`
 
 `info()` reports the API's loaded `profile_name` and `profile_uuid` (or `null`
 if no profile is loaded), and whether state-changing routes are disabled in
@@ -308,7 +318,7 @@ older servers may omit this capability.
 
 ### Processes
 
-- `client.processes.submit({ entryPoint, inputs, label, description })`
+- `client.processes.submit({ entryPoint, inputs, label, description }, requestOptions)`
 
 Submission creates a process through `POST /processes`. Node references in `inputs`
 use AiiDA REST API keys ending in `.uuid`, for example
@@ -317,17 +327,17 @@ the process metadata as well as serializing the endpoint's top-level label.
 
 Process monitoring and controls use process-scoped routes:
 
-- `client.processes.status(identifier)`
+- `client.processes.status(identifier, requestOptions)`
 - `client.processes.dump(identifier, requestOptions)`
-- `client.processes.children(identifier, options)`
-- `client.processes.inputs(identifier, options)`
-- `client.processes.outputs(identifier, options)`
-- `client.processes.paused(identifier, options)`
-- `client.processes.report(identifier, options)`
-- `client.processes.calculationOutput(identifier, { path, offset, limit })`
-- `client.processes.play(identifier)`
-- `client.processes.pause(identifier)`
-- `client.processes.kill(identifier, force)`
+- `client.processes.children(identifier, options, requestOptions)`
+- `client.processes.inputs(identifier, options, requestOptions)`
+- `client.processes.outputs(identifier, options, requestOptions)`
+- `client.processes.paused(identifier, options, requestOptions)`
+- `client.processes.report(identifier, options, requestOptions)`
+- `client.processes.calculationOutput(identifier, { path, offset, limit }, requestOptions)`
+- `client.processes.play(identifier, requestOptions)`
+- `client.processes.pause(identifier, requestOptions)`
+- `client.processes.kill(identifier, force, requestOptions)`
 
 `dump()` calls `GET /processes/{identifier}/dump` and returns a `Blob` containing
 a ZIP of AiiDA's process dump. The process must be terminated and sealed.
