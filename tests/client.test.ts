@@ -46,6 +46,7 @@ describe("createAiidaRestClient", () => {
     const client = createAiidaRestClient({
       baseUrl: "https://api.example.org",
     });
+
     await expect(client.daemon.status()).rejects.toThrow(
       "profile UUID is required",
     );
@@ -56,6 +57,28 @@ describe("createAiidaRestClient", () => {
         profileUuid: "../nodes",
       }),
     ).toThrow("valid UUID");
+  });
+
+  test("applies the client signal to global and profile-scoped endpoints", async () => {
+    const controller = new AbortController();
+    const reason = new DOMException("Client cancelled", "AbortError");
+    controller.abort(reason);
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(
+      (_input: string, init?: RequestInit) =>
+        init?.signal?.aborted
+          ? Promise.reject(init.signal.reason)
+          : Promise.resolve(new Response("{}", {
+              headers: { "content-type": "application/json" },
+            })),
+    ));
+    const client = createAiidaRestClient({
+      baseUrl: "https://api.example.org",
+      profileUuid: "12345678123442348234123456789abc",
+      signal: controller.signal,
+    });
+
+    await expect(client.users.schema()).rejects.toBe(reason);
+    await expect(client.nodes.download(1, "archive")).rejects.toBe(reason);
   });
 
   test("routes metadata globally without a profile and keeps data scoped", async () => {

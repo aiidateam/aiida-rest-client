@@ -337,4 +337,123 @@ describe("HttpClient", () => {
       expect(error).not.toBeInstanceOf(JsonApiError);
     },
   );
+
+  test.each(["json", "blob"] as const)(
+    "uses the client signal for %s requests, including when already aborted",
+    async (responseType) => {
+      const controller = new AbortController();
+      const reason = new DOMException("Client cancelled", "AbortError");
+      controller.abort(reason);
+      vi.stubGlobal("fetch", vi.fn().mockImplementation(
+        (_input: string, init?: RequestInit) =>
+          init?.signal?.aborted
+            ? Promise.reject(init.signal.reason)
+            : Promise.resolve(new Response("{}", {
+                headers: { "content-type": "application/json" },
+              })),
+      ));
+      const http = new HttpClient({
+        baseUrl: "https://api.example.org",
+        signal: controller.signal,
+      });
+
+      const request = responseType === "json"
+        ? http.requestJson("/resource")
+        : http.requestBlob("/resource");
+      await expect(request).rejects.toBe(reason);
+    },
+  );
+
+  test.each(["json", "blob"] as const)(
+    "lets the request signal override the client signal for %s requests",
+    async (responseType) => {
+      const clientController = new AbortController();
+      const requestController = new AbortController();
+      clientController.abort(new DOMException("Client cancelled", "AbortError"));
+      let forwardedSignal: AbortSignal | undefined;
+      vi.stubGlobal("fetch", vi.fn().mockImplementation(
+        (_input: string, init?: RequestInit) => {
+          forwardedSignal = init?.signal ?? undefined;
+          if (forwardedSignal?.aborted) return Promise.reject(forwardedSignal.reason);
+          return Promise.resolve(new Response("{}", {
+            headers: { "content-type": "application/json" },
+          }));
+        },
+      ));
+      const http = new HttpClient({
+        baseUrl: "https://api.example.org",
+        signal: clientController.signal,
+      });
+      const requestOptions = { signal: requestController.signal };
+
+      const request = responseType === "json"
+        ? http.requestJson("/resource", undefined, requestOptions)
+        : http.requestBlob("/resource", undefined, requestOptions);
+      await expect(request).resolves.toBeDefined();
+      expect(forwardedSignal?.aborted).toBe(false);
+    },
+  );
+
+  test.each(["json", "blob"] as const)(
+    "forwards in-flight client cancellation for %s requests",
+    async (responseType) => {
+      const controller = new AbortController();
+      const reason = new DOMException("Client cancelled", "AbortError");
+      let forwardedSignal: AbortSignal | undefined;
+      let rejectFetch: ((error: Error) => void) | undefined;
+      vi.stubGlobal("fetch", vi.fn().mockImplementation(
+        (_input: string, init?: RequestInit) => {
+          forwardedSignal = init?.signal ?? undefined;
+          return new Promise<Response>((_resolve, reject) => {
+            rejectFetch = reject;
+            forwardedSignal?.addEventListener(
+              "abort",
+              () => reject(forwardedSignal?.reason),
+              { once: true },
+            );
+          });
+        },
+      ));
+      const http = new HttpClient({
+        baseUrl: "https://api.example.org",
+        signal: controller.signal,
+      });
+      const request = responseType === "json"
+        ? http.requestJson("/resource")
+        : http.requestBlob("/resource");
+      const result = request.catch((error: unknown) => error);
+
+      controller.abort(reason);
+      if (!forwardedSignal?.aborted) {
+        rejectFetch?.(new Error("Client cancellation was not forwarded"));
+      }
+      await expect(result).resolves.toBe(reason);
+    },
+  );
+
+  test.each(["json", "blob"] as const)(
+    "removes the shared client signal listener after %s requests",
+    async (responseType) => {
+      const controller = new AbortController();
+      const addListener = vi.spyOn(controller.signal, "addEventListener");
+      const removeListener = vi.spyOn(controller.signal, "removeEventListener");
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", {
+        headers: { "content-type": "application/json" },
+      })));
+      const http = new HttpClient({
+        baseUrl: "https://api.example.org",
+        signal: controller.signal,
+      });
+
+      if (responseType === "json") {
+        await http.requestJson("/resource");
+      } else {
+        await http.requestBlob("/resource");
+      }
+
+      const listener = addListener.mock.calls[0]?.[1];
+      expect(listener).toBeDefined();
+      expect(removeListener).toHaveBeenCalledWith("abort", listener);
+    },
+  );
 });

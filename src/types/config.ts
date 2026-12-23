@@ -7,6 +7,7 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+/** Request options provide defaults; a request-specific signal replaces the default. */
 export interface ClientConfig extends RequestOptions {
   baseUrl: string;
   /** Versioned API prefix, excluding any profile scope. */

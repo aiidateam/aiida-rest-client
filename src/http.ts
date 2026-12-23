@@ -52,12 +52,14 @@ export class HttpClient implements AiidaHttpClient {
   private readonly apiPrefix: string;
   private readonly timeout: number;
   private readonly headers: Record<string, string>;
+  private readonly signal?: AbortSignal;
 
   constructor(config: ClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/$/, "");
     this.apiPrefix = (config.apiPrefix ?? "/v0").replace(/\/$/, "");
     this.timeout = config.timeout ?? 30_000;
     this.headers = config.headers ?? {};
+    this.signal = config.signal;
   }
 
   async requestJson<TResponse>(
@@ -67,7 +69,7 @@ export class HttpClient implements AiidaHttpClient {
   ): Promise<TResponse> {
     const requestAbort = createRequestAbort(
       requestOptions?.timeout ?? this.timeout,
-      requestOptions?.signal,
+      requestOptions?.signal ?? this.signal,
     );
 
     try {
@@ -117,7 +119,7 @@ export class HttpClient implements AiidaHttpClient {
   ): Promise<Blob> {
     const requestAbort = createRequestAbort(
       requestOptions?.timeout ?? this.timeout,
-      requestOptions?.signal,
+      requestOptions?.signal ?? this.signal,
     );
 
     try {
