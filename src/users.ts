@@ -4,6 +4,7 @@ import type { EntitySchemaOptions } from "./types/entities";
 import type { NodeListOptions } from "./types/nodes";
 import type {
   UserCollectionDocument,
+  UserCreateRequest,
   UserResourceDocument,
   UsersClient,
 } from "./types/users";
@@ -66,6 +67,21 @@ export class UsersClientImpl implements UsersClient {
     return this.http.requestJson(
       `${resourcePath("users", identifier)}${includeQuery(include)}`,
       { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  create(
+    request: UserCreateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<UserResourceDocument> {
+    return this.http.requestJson(
+      "/users",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
       requestOptions,
     );
   }

@@ -11,6 +11,13 @@ export type UserResource = JsonApiResource;
 export type UserCollectionDocument = JsonApiCollectionDocument<UserResource>;
 export type UserResourceDocument = JsonApiResourceDocument<UserResource>;
 
+export interface UserCreateRequest {
+  email: string;
+  first_name?: string;
+  last_name?: string;
+  institution?: string;
+}
+
 export interface UsersClient {
   schema(
     options?: EntitySchemaOptions,
@@ -25,6 +32,10 @@ export interface UsersClient {
   get(
     identifier: number,
     include?: string[],
+    requestOptions?: RequestOptions,
+  ): Promise<UserResourceDocument>;
+  create(
+    request: UserCreateRequest,
     requestOptions?: RequestOptions,
   ): Promise<UserResourceDocument>;
 }

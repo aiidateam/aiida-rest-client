@@ -197,8 +197,11 @@ const computer = await client.computers.create({
 - `client.users.default()`
 - `client.users.list(options, requestOptions)`
 - `client.users.get(identifier, include, requestOptions)`
+- `client.users.create(request, requestOptions)`
 
 User identifiers are integer user IDs.
+Creation accepts an email and optional `first_name`, `last_name`, and
+`institution`; it does not change the profile's default user.
 
 The default User resource includes `meta.available_computer_uuids`, listing
 Computers configured and enabled for the active profile user. Authentication
