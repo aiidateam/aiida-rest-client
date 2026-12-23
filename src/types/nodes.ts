@@ -137,6 +137,36 @@ export interface NodeUpdateRequest {
   extras?: Record<string, JsonValue>;
 }
 
+export interface NodeDeletionRules {
+  create_forward?: boolean;
+  call_calc_forward?: boolean;
+  call_work_forward?: boolean;
+}
+
+export interface NodeDeletionPreviewRequest {
+  traversal_rules?: NodeDeletionRules;
+}
+
+export interface NodeDeletionConfirmation extends NodeDeletionPreviewRequest {
+  confirmed_uuids: string[];
+}
+
+export interface NodeDeletionEntry {
+  uuid: string;
+  pk: number;
+  node_type: string;
+  label: string;
+}
+
+export type NodeDeletionPreviewResource = JsonApiResource<{
+  nodes: NodeDeletionEntry[];
+}> & {
+  type: "node-deletion-previews";
+  attributes: { nodes: NodeDeletionEntry[] };
+};
+export type NodeDeletionPreviewDocument =
+  JsonApiResourceDocument<NodeDeletionPreviewResource>;
+
 export interface NodesClient {
   schema(
     options?: NodeSchemaOptions,
@@ -208,6 +238,12 @@ export interface NodesClient {
     options?: Record<string, JsonValue>,
     requestOptions?: RequestOptions,
   ): Promise<Blob>;
+  /** Preview the full deletion cascade without deleting nodes. */
+  deletionPreview(
+    identifier: NodeIdentifier,
+    request?: NodeDeletionPreviewRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<NodeDeletionPreviewDocument>;
   create(
     request: NodeCreateRequest,
     requestOptions?: RequestOptions,
@@ -222,4 +258,10 @@ export interface NodesClient {
     request: NodeUpdateRequest,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiResourceDocument<NodeResource>>;
+  /** Delete only if the server's current cascade matches the confirmed UUIDs. */
+  delete(
+    identifier: NodeIdentifier,
+    confirmation: NodeDeletionConfirmation,
+    requestOptions?: RequestOptions,
+  ): Promise<void>;
 }

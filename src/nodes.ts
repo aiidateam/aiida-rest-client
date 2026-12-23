@@ -6,6 +6,9 @@ import type {
 import type {
   NodeAttributesResource,
   NodeCreateRequest,
+  NodeDeletionConfirmation,
+  NodeDeletionPreviewDocument,
+  NodeDeletionPreviewRequest,
   NodeDownloadFormats,
   NodeExtrasResource,
   NodeIdentifier,
@@ -239,6 +242,22 @@ export class NodesClientImpl implements NodesClient {
     );
   }
 
+  deletionPreview(
+    identifier: NodeIdentifier,
+    request: NodeDeletionPreviewRequest = {},
+    requestOptions?: RequestOptions,
+  ): Promise<NodeDeletionPreviewDocument> {
+    return this.http.requestJson(
+      `${resourcePath("nodes", identifier)}/deletion-preview`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
   create(
     request: NodeCreateRequest,
     requestOptions?: RequestOptions,
@@ -286,6 +305,22 @@ export class NodesClientImpl implements NodesClient {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  delete(
+    identifier: NodeIdentifier,
+    confirmation: NodeDeletionConfirmation,
+    requestOptions?: RequestOptions,
+  ): Promise<void> {
+    return this.http.requestJson(
+      resourcePath("nodes", identifier),
+      {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(confirmation),
       },
       requestOptions,
     );

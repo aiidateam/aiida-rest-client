@@ -112,11 +112,30 @@ timeout.
 - `client.nodes.repoMetadata(identifier, include)`
 - `client.nodes.repoContents(identifier, filename)`
 - `client.nodes.download(identifier, format, options)`
+- `client.nodes.deletionPreview(identifier, request, requestOptions)`
 - `client.nodes.create(request)`
 - `client.nodes.fileUpload(request, files)`
 - `client.nodes.update(identifier, request)`
+- `client.nodes.delete(identifier, confirmation, requestOptions)`
 
-Node identifiers are UUIDs.
+Node identifiers accept UUIDs or integer PKs. Updates merge extras by key.
+
+Node deletion requires an explicit preview and confirmation of the complete
+cascade. Use the same traversal rules for both requests:
+
+```ts
+const options = { traversal_rules: { create_forward: false } };
+const preview = await client.nodes.deletionPreview(nodeUuid, options);
+// Review every node before confirming deletion.
+await client.nodes.delete(nodeUuid, {
+  ...options,
+  confirmed_uuids: preview.data.attributes.nodes.map((node) => node.uuid),
+});
+```
+
+If the cascade changes, the server rejects the deletion with a conflict; fetch
+and review a new preview. The server notes that provenance changes can still
+occur between its comparison and the deletion transaction.
 
 Node type entries link to their global schema and projections; they do not
 include a profile-specific nodes link. Node types and download formats use

@@ -1,11 +1,62 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createAiidaRestClient } from "../src";
+import { createAiidaRestClient, JsonApiError } from "../src";
 
 describe("AiidaRestClient nodes", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  test("previews and explicitly confirms a node deletion cascade", async () => {
+    const fetchMock = vi.fn().mockImplementation((_input: string, init: RequestInit) =>
+      init.method === "DELETE"
+        ? new Response(null, { status: 204 })
+        : new Response(JSON.stringify({
+            data: {
+              type: "node-deletion-previews", id: "node",
+              attributes: { nodes: [
+                { uuid: "node", pk: 1, node_type: "data.core.int.Int.", label: "" },
+                { uuid: "child", pk: 2, node_type: "data.core.int.Int.", label: "child" },
+              ] },
+            },
+          }), { headers: { "content-type": "application/vnd.api+json" } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    const base = "https://api.example.org/v0/profiles/12345678123442348234123456789abc/nodes/1";
+    const options = { traversal_rules: { create_forward: false } };
+
+    await client.nodes.deletionPreview(1);
+    const preview = await client.nodes.deletionPreview(1, options);
+    expect(preview.data.attributes.nodes.map((node) => node.uuid)).toEqual(["node", "child"]);
+    const confirmation = { ...options, confirmed_uuids: ["node", "child"] };
+    await expect(client.nodes.delete(1, confirmation, { headers: { "X-Test": "delete" } })).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenNthCalledWith(1, `${base}/deletion-preview`, expect.objectContaining({
+      method: "POST", body: "{}",
+    }));
+    expect(fetchMock).toHaveBeenNthCalledWith(2, `${base}/deletion-preview`, expect.objectContaining({
+      method: "POST", body: JSON.stringify(options),
+    }));
+    expect(fetchMock).toHaveBeenNthCalledWith(3, base, expect.objectContaining({
+      method: "DELETE", body: JSON.stringify(confirmation),
+      headers: expect.objectContaining({ "Content-Type": "application/json", "X-Test": "delete" }),
+    }));
+  });
+
+  test("propagates stale node deletion preview conflicts", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ errors: [{ detail: "Node deletion cascade changed; request a new preview." }] }),
+      { status: 409, headers: { "content-type": "application/vnd.api+json" } },
+    )));
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    await expect(client.nodes.delete(1, { confirmed_uuids: ["node"] })).rejects.toBeInstanceOf(JsonApiError);
   });
 
   test("lists nodes with JSON filters", async () => {
