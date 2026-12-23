@@ -84,14 +84,14 @@ describe("createAiidaRestClient", () => {
     await client.entryPoints.calculations();
 
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
-      "https://api.example.org/proxy/v0/schemas/users?which=write",
-      "https://api.example.org/proxy/v0/projections/users",
-      "https://api.example.org/proxy/v0/schemas/computers",
-      "https://api.example.org/proxy/v0/projections/computers",
-      "https://api.example.org/proxy/v0/schemas/groups",
-      "https://api.example.org/proxy/v0/projections/groups",
-      "https://api.example.org/proxy/v0/schemas/nodes?type=data.core.int.Int.",
-      "https://api.example.org/proxy/v0/projections/nodes?type=data.core.int.Int.",
+      "https://api.example.org/proxy/v0/users/schema?which=write",
+      "https://api.example.org/proxy/v0/users/projections",
+      "https://api.example.org/proxy/v0/computers/schema",
+      "https://api.example.org/proxy/v0/computers/projections",
+      "https://api.example.org/proxy/v0/groups/schema",
+      "https://api.example.org/proxy/v0/groups/projections",
+      "https://api.example.org/proxy/v0/nodes/schema?type=data.core.int.Int.",
+      "https://api.example.org/proxy/v0/nodes/projections?type=data.core.int.Int.",
       "https://api.example.org/proxy/v0/nodes/download-formats",
       "https://api.example.org/proxy/v0/nodes/types",
       "https://api.example.org/proxy/v0/entry-points/calculations",

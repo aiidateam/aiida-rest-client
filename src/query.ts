@@ -58,5 +58,5 @@ export function schemaPath(
   const params = new URLSearchParams();
   if (options?.which) params.set("which", options.which);
   const query = params.toString();
-  return `/schemas/${collection}${query ? `?${query}` : ""}`;
+  return `/${collection}/schema${query ? `?${query}` : ""}`;
 }

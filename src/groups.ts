@@ -39,7 +39,7 @@ export class GroupsClientImpl implements GroupsClient {
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
     return this.metadataHttp.requestJson(
-      "/projections/groups",
+      "/groups/projections",
       { method: "GET" },
       requestOptions,
     );

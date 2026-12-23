@@ -33,7 +33,7 @@ export class UsersClientImpl implements UsersClient {
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
     return this.metadataHttp.requestJson(
-      "/projections/users",
+      "/users/projections",
       { method: "GET" },
       requestOptions,
     );

@@ -39,7 +39,7 @@ export class ComputersClientImpl implements ComputersClient {
 
   projections(requestOptions?: RequestOptions): Promise<string[]> {
     return this.metadataHttp.requestJson(
-      "/projections/computers",
+      "/computers/projections",
       { method: "GET" },
       requestOptions,
     );

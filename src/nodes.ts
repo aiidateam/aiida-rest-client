@@ -47,7 +47,7 @@ export class NodesClientImpl implements NodesClient {
     if (options.which) params.set("which", options.which);
     const query = params.toString();
     return this.metadataHttp.requestJson(
-      `/schemas/nodes${query ? `?${query}` : ""}`,
+      `/nodes/schema${query ? `?${query}` : ""}`,
       { method: "GET" },
       requestOptions,
     );
@@ -61,7 +61,7 @@ export class NodesClientImpl implements NodesClient {
     if (nodeType) params.set("type", nodeType);
     const query = params.toString();
     return this.metadataHttp.requestJson(
-      `/projections/nodes${query ? `?${query}` : ""}`,
+      `/nodes/projections${query ? `?${query}` : ""}`,
       { method: "GET" },
       requestOptions,
     );

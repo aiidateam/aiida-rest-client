@@ -209,8 +209,8 @@ describe("AiidaRestClient nodes", () => {
         return `${parsed.pathname}${parsed.search}`;
       }),
     ).toEqual([
-      "/v0/schemas/nodes?type=data.core.structure.StructureData.&which=read",
-      "/v0/projections/nodes?type=data.core.structure.StructureData.",
+      "/v0/nodes/schema?type=data.core.structure.StructureData.&which=read",
+      "/v0/nodes/projections?type=data.core.structure.StructureData.",
       "/v0/profiles/12345678123442348234123456789abc/nodes/statistics?user=7",
       "/v0/nodes/download-formats",
       "/v0/nodes/types",
@@ -278,8 +278,8 @@ describe("AiidaRestClient nodes", () => {
         return `${parsed.pathname}${parsed.search}`;
       }),
     ).toEqual([
-      "/v0/schemas/nodes?type=data.core.structure.StructureData.&which=read",
-      "/v0/projections/nodes?type=data.core.structure.StructureData.",
+      "/v0/nodes/schema?type=data.core.structure.StructureData.&which=read",
+      "/v0/nodes/projections?type=data.core.structure.StructureData.",
       "/v0/profiles/12345678123442348234123456789abc/nodes/statistics?user=7",
       "/v0/nodes/download-formats",
       "/v0/nodes/types",
