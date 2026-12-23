@@ -6,8 +6,10 @@ import type {
   ComputerConfigurationOptions,
   ComputerConfigureRequestOptions,
   ComputerCreateRequest,
+  ComputerDuplicateRequest,
   ComputerResourceDocument,
   ComputerTestDocument,
+  ComputerUpdateRequest,
   ComputersClient,
 } from "./types/computers";
 import type { EntitySchemaOptions } from "./types/entities";
@@ -80,6 +82,17 @@ export class ComputersClientImpl implements ComputersClient {
     );
   }
 
+  exportSetup(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<Blob> {
+    return this.http.requestBlob(
+      `${resourcePath("computers", identifier)}/export/setup`,
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
   create(
     request: ComputerCreateRequest,
     requestOptions?: RequestOptions,
@@ -139,6 +152,75 @@ export class ComputersClientImpl implements ComputersClient {
     return this.http.requestJson(
       `${resourcePath("computers", identifier)}/test`,
       { method: "POST" },
+      requestOptions,
+    );
+  }
+
+  enable(
+    identifier: NodeIdentifier,
+    user?: number,
+    requestOptions?: RequestOptions,
+  ): Promise<void> {
+    const query = user === undefined ? "" : `?${new URLSearchParams({ user: String(user) })}`;
+    return this.http.requestJson(
+      `${resourcePath("computers", identifier)}/enable${query}`,
+      { method: "POST" },
+      requestOptions,
+    );
+  }
+
+  disable(
+    identifier: NodeIdentifier,
+    user?: number,
+    requestOptions?: RequestOptions,
+  ): Promise<void> {
+    const query = user === undefined ? "" : `?${new URLSearchParams({ user: String(user) })}`;
+    return this.http.requestJson(
+      `${resourcePath("computers", identifier)}/disable${query}`,
+      { method: "POST" },
+      requestOptions,
+    );
+  }
+
+  duplicate(
+    identifier: NodeIdentifier,
+    request: ComputerDuplicateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerResourceDocument> {
+    return this.http.requestJson(
+      `${resourcePath("computers", identifier)}/duplicate`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  update(
+    identifier: NodeIdentifier,
+    request: ComputerUpdateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerResourceDocument> {
+    return this.http.requestJson(
+      resourcePath("computers", identifier),
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      },
+      requestOptions,
+    );
+  }
+
+  delete(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<void> {
+    return this.http.requestJson(
+      resourcePath("computers", identifier),
+      { method: "DELETE" },
       requestOptions,
     );
   }

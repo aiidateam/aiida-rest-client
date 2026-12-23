@@ -152,10 +152,22 @@ its Computer to a User.
 - `client.computers.list(options, requestOptions)`
 - `client.computers.get(identifier, include, requestOptions)`
 - `client.computers.metadata(identifier, include, requestOptions)`
+- `client.computers.exportSetup(identifier, requestOptions)`
 - `client.computers.create(request, requestOptions)`
 - `client.computers.configuration(identifier, requestOptions)`
 - `client.computers.configure(computerUuid, options, requestOptions)`
 - `client.computers.test(identifier, requestOptions)`
+- `client.computers.enable(identifier, user, requestOptions)`
+- `client.computers.disable(identifier, user, requestOptions)`
+- `client.computers.duplicate(identifier, request, requestOptions)`
+- `client.computers.update(identifier, request, requestOptions)`
+- `client.computers.delete(identifier, requestOptions)`
+
+`exportSetup` returns a YAML Blob without authentication configuration.
+`enable` and `disable` operate on an existing configuration for the given user
+PK, or the default user if omitted. `duplicate` copies setup but not
+authentication. Only label and description can be updated. Deletion fails if
+the Computer has associated nodes.
 
 Computer testing runs remote commands and may create a work directory and
 temporary files. Use a request timeout longer than the server's diagnostic

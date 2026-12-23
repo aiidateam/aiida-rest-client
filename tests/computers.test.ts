@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createAiidaRestClient } from "../src";
+import { createAiidaRestClient, JsonApiError } from "../src";
 
 describe("AiidaRestClient computers", () => {
   afterEach(() => {
@@ -211,5 +211,61 @@ describe("AiidaRestClient computers", () => {
       "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers/computer-uuid/test",
       expect.objectContaining({ method: "POST" }),
     );
+  });
+
+  test("manages computer setup, configuration availability, and deletion", async () => {
+    const fetchMock = vi.fn().mockImplementation((input: string, init: RequestInit) => {
+      if (input.endsWith("/export/setup")) {
+        return new Response("label: local\n", {
+          headers: { "content-type": "application/yaml" },
+        });
+      }
+      if (input.includes("/enable") || input.includes("/disable") || init.method === "DELETE") {
+        return new Response(null, { status: 204 });
+      }
+      return new Response(JSON.stringify({ data: { type: "computers", id: "copy" } }), {
+        headers: { "content-type": "application/vnd.api+json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    const base = "https://api.example.org/v0/profiles/12345678123442348234123456789abc/computers/12";
+    const duplicate = { label: "copy", work_dir: "/scratch", mpiprocs_per_machine: null };
+    const update = { description: "updated" };
+
+    expect(await (await client.computers.exportSetup(12)).text()).toBe("label: local\n");
+    await expect(client.computers.enable(12)).resolves.toBeUndefined();
+    await expect(client.computers.disable(12, 4, { headers: { "X-Test": "set" } })).resolves.toBeUndefined();
+    await expect(client.computers.duplicate(12, duplicate)).resolves.toMatchObject({ data: { id: "copy" } });
+    await client.computers.update(12, update);
+    await expect(client.computers.delete(12)).resolves.toBeUndefined();
+
+    expect(fetchMock).toHaveBeenNthCalledWith(1, `${base}/export/setup`, expect.objectContaining({ method: "GET" }));
+    expect(fetchMock).toHaveBeenNthCalledWith(2, `${base}/enable`, expect.objectContaining({ method: "POST" }));
+    expect(fetchMock).toHaveBeenNthCalledWith(3, `${base}/disable?user=4`, expect.objectContaining({
+      method: "POST", headers: expect.objectContaining({ "X-Test": "set" }),
+    }));
+    expect(fetchMock).toHaveBeenNthCalledWith(4, `${base}/duplicate`, expect.objectContaining({
+      method: "POST", headers: expect.objectContaining({ "Content-Type": "application/json" }), body: JSON.stringify(duplicate),
+    }));
+    expect(fetchMock).toHaveBeenNthCalledWith(5, base, expect.objectContaining({
+      method: "PATCH", body: JSON.stringify(update),
+    }));
+    expect(fetchMock).toHaveBeenNthCalledWith(6, base, expect.objectContaining({ method: "DELETE" }));
+  });
+
+  test("propagates a computer deletion conflict", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ errors: [{ detail: "Computer has associated nodes" }] }),
+      { status: 409, headers: { "content-type": "application/vnd.api+json" } },
+    )));
+    const client = createAiidaRestClient({
+      profileUuid: "12345678123442348234123456789abc",
+      baseUrl: "https://api.example.org",
+    });
+    await expect(client.computers.delete(12)).rejects.toBeInstanceOf(JsonApiError);
   });
 });

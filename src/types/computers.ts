@@ -72,6 +72,27 @@ export interface ComputerCreateRequest {
   metadata?: Record<string, JsonValue>;
 }
 
+export interface ComputerUpdateRequest {
+  label?: string;
+  description?: string;
+}
+
+/** Setup overrides for a duplicate; authentication is not copied. */
+export interface ComputerDuplicateRequest {
+  label: string;
+  hostname?: string;
+  description?: string;
+  transport?: string;
+  scheduler?: string;
+  shebang?: string;
+  work_dir?: string;
+  mpirun_command?: string;
+  mpiprocs_per_machine?: number | null;
+  default_memory_per_machine?: number | null;
+  prepend_text?: string;
+  append_text?: string;
+}
+
 export interface ComputersClient {
   schema(
     options?: EntitySchemaOptions,
@@ -92,6 +113,11 @@ export interface ComputersClient {
     include?: string[],
     requestOptions?: RequestOptions,
   ): Promise<JsonApiResourceDocument>;
+  /** Download the setup as YAML without authentication configuration. */
+  exportSetup(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<Blob>;
   create(
     request: ComputerCreateRequest,
     requestOptions?: RequestOptions,
@@ -110,4 +136,31 @@ export interface ComputersClient {
     identifier: NodeIdentifier,
     requestOptions?: RequestOptions,
   ): Promise<ComputerTestDocument>;
+  /** Enable an existing configuration for the specified or default user. */
+  enable(
+    identifier: NodeIdentifier,
+    user?: number,
+    requestOptions?: RequestOptions,
+  ): Promise<void>;
+  /** Disable an existing configuration for the specified or default user. */
+  disable(
+    identifier: NodeIdentifier,
+    user?: number,
+    requestOptions?: RequestOptions,
+  ): Promise<void>;
+  duplicate(
+    identifier: NodeIdentifier,
+    request: ComputerDuplicateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerResourceDocument>;
+  update(
+    identifier: NodeIdentifier,
+    request: ComputerUpdateRequest,
+    requestOptions?: RequestOptions,
+  ): Promise<ComputerResourceDocument>;
+  /** Delete only a computer without associated nodes. */
+  delete(
+    identifier: NodeIdentifier,
+    requestOptions?: RequestOptions,
+  ): Promise<void>;
 }
