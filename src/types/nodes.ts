@@ -5,6 +5,7 @@ import type {
 } from "./jsonapi";
 
 import type { RequestOptions } from "./config";
+import type { CommentCollectionDocument } from "./comments";
 
 export type JsonValue =
   | string
@@ -206,6 +207,11 @@ export interface NodesClient {
     options?: NodeListOptions,
     requestOptions?: RequestOptions,
   ): Promise<JsonApiCollectionDocument<NodeRelatedResource>>;
+  comments(
+    identifier: NodeIdentifier,
+    options?: NodeListOptions,
+    requestOptions?: RequestOptions,
+  ): Promise<CommentCollectionDocument>;
   attributes(
     identifier: NodeIdentifier,
     include?: string[],

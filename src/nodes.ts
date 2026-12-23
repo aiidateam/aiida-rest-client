@@ -28,6 +28,7 @@ import type {
 
 import type { AiidaHttpClient } from "./types";
 import type { RequestOptions } from "./types/config";
+import type { CommentCollectionDocument } from "./types/comments";
 import {
   collectionPath,
   collectionQuery,
@@ -156,6 +157,18 @@ export class NodesClientImpl implements NodesClient {
   ): Promise<JsonApiCollectionDocument<NodeRelatedResource>> {
     return this.http.requestJson(
       collectionPath(`${resourcePath("nodes", identifier)}/groups`, options),
+      { method: "GET" },
+      requestOptions,
+    );
+  }
+
+  comments(
+    identifier: NodeIdentifier,
+    options?: CollectionQueryOptions,
+    requestOptions?: RequestOptions,
+  ): Promise<CommentCollectionDocument> {
+    return this.http.requestJson(
+      collectionPath(`${resourcePath("nodes", identifier)}/comments`, options),
       { method: "GET" },
       requestOptions,
     );

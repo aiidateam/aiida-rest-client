@@ -106,6 +106,7 @@ timeout.
 - `client.nodes.user(identifier)`
 - `client.nodes.computer(identifier)`
 - `client.nodes.groups(identifier, options)`
+- `client.nodes.comments(identifier, options, requestOptions)`
 - `client.nodes.attributes(identifier, include)`
 - `client.nodes.extras(identifier, include)`
 - `client.nodes.links(identifier, direction, options)`
@@ -155,6 +156,24 @@ node creation request as the multipart `params` field and appends each browser
 `File` to the repeated `files` fields. The browser sets the multipart
 `Content-Type` boundary; do not set that header manually. `RequestOptions` can
 be supplied as the third argument.
+
+### Comments
+
+- `client.comments.schema({ which }, requestOptions)`
+- `client.comments.projections(requestOptions)`
+- `client.comments.list(options, requestOptions)`
+- `client.comments.get(identifier, include, requestOptions)`
+- `client.comments.node(identifier, requestOptions)`
+- `client.comments.create(request, requestOptions)`
+- `client.comments.update(identifier, request, requestOptions)`
+- `client.comments.delete(identifier, requestOptions)`
+
+Comment identifiers accept UUIDs or integer PKs. Create with
+`{ node: nodeIdentifier, content: "..." }`; the server assigns the profile's
+default user. Update accepts `{ content: "..." }`, including an empty string.
+Use `nodes.comments` to list a node's comments and `comments.node` to get its
+node. Schema and projections are global; all other operations are
+profile-scoped.
 
 ### QueryBuilder
 

@@ -1,4 +1,5 @@
 import { CodesClientImpl } from "./codes";
+import { CommentsClientImpl } from "./comments";
 import { ComputersClientImpl } from "./computers";
 import { DaemonClientImpl } from "./daemon";
 import { EntryPointsClientImpl } from "./entry-points";
@@ -15,6 +16,7 @@ import type { ClientConfig, DaemonClient } from "./types";
 import type {
   AiidaRestClient,
   CodesClient,
+  CommentsClient,
   ComputersClient,
   EntryPointsClient,
   GroupsClient,
@@ -29,6 +31,7 @@ import type {
 
 class AiidaRestClientImpl implements AiidaRestClient {
   readonly codes: CodesClient;
+  readonly comments: CommentsClient;
   readonly computers: ComputersClient;
   readonly daemon: DaemonClient;
   readonly entryPoints: EntryPointsClient;
@@ -68,6 +71,7 @@ class AiidaRestClientImpl implements AiidaRestClient {
       : { requestJson: missingProfile, requestBlob: missingProfile };
 
     this.codes = new CodesClientImpl(http);
+    this.comments = new CommentsClientImpl(http, globalHttp);
     this.computers = new ComputersClientImpl(http, globalHttp);
     this.daemon = new DaemonClientImpl(http);
     this.entryPoints = new EntryPointsClientImpl(globalHttp);
