@@ -92,8 +92,8 @@ describe("createAiidaRestClient", () => {
       "https://api.example.org/proxy/v0/projections/groups",
       "https://api.example.org/proxy/v0/schemas/nodes?type=data.core.int.Int.",
       "https://api.example.org/proxy/v0/projections/nodes?type=data.core.int.Int.",
-      "https://api.example.org/proxy/v0/node-download-formats",
-      "https://api.example.org/proxy/v0/node-types",
+      "https://api.example.org/proxy/v0/nodes/download-formats",
+      "https://api.example.org/proxy/v0/nodes/types",
       "https://api.example.org/proxy/v0/entry-points/calculations",
     ]);
 

@@ -119,7 +119,8 @@ timeout.
 Node identifiers are UUIDs.
 
 Node type entries link to their global schema and projections; they do not
-include a profile-specific nodes link.
+include a profile-specific nodes link. Node types and download formats use
+`/v0/nodes/types` and `/v0/nodes/download-formats` respectively.
 
 For node types associated with a Computer, such as `InstalledCode`,
 `create` accepts the Computer's integer primary key in `request.computer`.

@@ -85,7 +85,7 @@ export class NodesClientImpl implements NodesClient {
     requestOptions?: RequestOptions,
   ): Promise<NodeDownloadFormats> {
     return this.metadataHttp.requestJson(
-      "/node-download-formats",
+      "/nodes/download-formats",
       { method: "GET" },
       requestOptions,
     );
@@ -93,7 +93,7 @@ export class NodesClientImpl implements NodesClient {
 
   types(requestOptions?: RequestOptions): Promise<NodeType[]> {
     return this.metadataHttp.requestJson(
-      "/node-types",
+      "/nodes/types",
       { method: "GET" },
       requestOptions,
     );
