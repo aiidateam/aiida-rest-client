@@ -29,4 +29,12 @@ export class ServerClientImpl implements ServerClient {
     );
     return response.text();
   }
+
+  restart(requestOptions?: RequestOptions): Promise<void> {
+    return this.http.requestJson(
+      "/server/restart",
+      { method: "POST" },
+      requestOptions,
+    );
+  }
 }

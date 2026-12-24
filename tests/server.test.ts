@@ -8,6 +8,49 @@ describe("AiidaRestClient server", () => {
     vi.unstubAllGlobals();
   });
 
+  test("requests an asynchronous server restart with request options", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+
+    await expect(
+      client.server.restart({ headers: { "X-Test": "restart" } }),
+    ).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.example.org/v0/server/restart",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({ "X-Test": "restart" }),
+      }),
+    );
+  });
+
+  test("reports an unavailable server restart", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            errors: [{ status: "503", detail: "Restart unavailable" }],
+          }),
+          {
+            status: 503,
+            headers: { "content-type": "application/vnd.api+json" },
+          },
+        ),
+      ),
+    );
+    const client = createAiidaRestClient({ baseUrl: "https://api.example.org" });
+
+    await expect(client.server.restart()).rejects.toMatchObject({
+      name: "JsonApiError",
+      statusCode: 503,
+      message: "Restart unavailable",
+    });
+  });
+
   test("reads calculation entry points globally", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
@@ -55,6 +98,7 @@ describe("AiidaRestClient server", () => {
       const payload =
         url.pathname === "/v0/server/info"
           ? {
+              instance_id: "807d6059-7f6a-4a56-8624-224c976e3deb",
               api_major_version: "0",
               api_minor_version: "1",
               api_revision_version: "0",
@@ -77,6 +121,7 @@ describe("AiidaRestClient server", () => {
     });
 
     await expect(client.server.info()).resolves.toMatchObject({
+      instance_id: "807d6059-7f6a-4a56-8624-224c976e3deb",
       api_prefix: "/v0",
       profile_name: "default",
       profile_uuid: "76c1060c641d4c919057b1ae2f140c5b",

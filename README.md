@@ -304,6 +304,7 @@ group does not delete its nodes.
 - `client.server.info(requestOptions)`
 - `client.server.endpoints(requestOptions)`
 - `client.server.endpointsTable(requestOptions)`
+- `client.server.restart(requestOptions)`
 
 `info()` reports the API's loaded `profile_name` and `profile_uuid` (or `null`
 if no profile is loaded), and whether state-changing routes are disabled in
@@ -315,6 +316,14 @@ names. `profile_scoped` indicates profile-dependent routes enforce their UUID;
 older servers may omit this capability.
 
 `endpointsTable()` returns the server's HTML endpoint table as a string.
+`restart()` requests a CLI-managed server restart. Its resolution only confirms
+acceptance. On a single-instance server, record `info().instance_id` first and
+poll until it changes, with a bounded timeout. Older servers omit the ID, and
+different workers or app instances can have different IDs without a restart.
+A changed ID does not establish that every plugin is healthy. Restart is
+unavailable in read-only mode, development `--watch` mode, multi-worker servers,
+and external ASGI hosts; see the server documentation for failure and
+authorization details.
 
 ### Processes
 
