@@ -98,7 +98,28 @@ const node = await client.nodes.get(
 
 ### Codes
 
+- `client.codes.exportSetup(identifier, requestOptions)`
 - `client.codes.test(identifier, requestOptions)`
+- `client.codes.duplicate(identifier, request, requestOptions)`
+- `client.codes.hide(identifier, requestOptions)`
+- `client.codes.reveal(identifier, requestOptions)`
+
+Code identifiers are node UUIDs or integer PKs. Use the nodes client for CRUD.
+`exportSetup` returns a Blob containing CLI setup YAML for installed and
+containerized Codes, or a ZIP containing `code.yaml` and `files/` for a
+PortableCode. After extracting a portable export, import it with
+`verdi code create core.code.portable --config code.yaml --filepath-files "$PWD/files"`;
+the CLI requires the absolute path override. Exports are setup files, not
+provenance archives, and are available in read-only mode.
+
+`duplicate` requires a new `label` and accepts the `CodeDuplicateRequest`
+setup overrides. It returns a JSON:API nodes resource, copies setup and
+repository files but not extras or provenance links, and assigns the duplicate
+to the profile's default user. The new Code is visible; `hide_original: true`
+hides the original only after successful duplication. The server validates
+subtype-specific fields and label uniqueness; concurrent creates must be
+serialized by the caller. `hide` and `reveal` are idempotent and affect the
+default CLI listing.
 
 `test` calls `POST /codes/{identifier}/test` to check an InstalledCode's
 absolute executable path without running the program. Inspect the returned

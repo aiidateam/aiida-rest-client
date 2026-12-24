@@ -40,9 +40,11 @@ test("the built package and its types resolve in a native Node ESM consumer", ()
 
     writeFileSync(join(directory, "consumer.ts"), `
       import { createAiidaRestClient } from "aiida-rest-client";
-      import type { AiidaRestClient } from "aiida-rest-client/types";
+      import type { AiidaRestClient, CodeDuplicateRequest } from "aiida-rest-client/types";
       const client: AiidaRestClient = createAiidaRestClient({ baseUrl: "http://localhost" });
+      const code: CodeDuplicateRequest = { label: "copy" };
       void client;
+      void code;
     `);
     execFileSync(
       process.execPath,
